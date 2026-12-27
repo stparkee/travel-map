@@ -3,7 +3,7 @@
 「박목수의 세상구경」(`mjb-travel.blogspot.com`)에 올린 전국 여행·숙소 핫이슈를 한눈에 보는 지도 페이지입니다.
 
 - 라이브: https://stparkee.github.io/travel-map/
-- 구성 파일: `index.html` 하나 (외부 CSS·JS 없음, 사진은 Blogger 원본 URL 사용)
+- 구성 파일: `index.html` (외부 CSS·JS 없음, 사진은 Blogger 원본 URL 사용), `og-share.jpg` (카톡·SNS 공유 미리보기 카드 1200×630), `icon-180.png` (홈 화면 앱 아이콘 180×180)
 
 ## 화면 구성
 - **지금 뜨는 핫이슈** — 게시된 글 카드를 좌우로 넘겨 보는 가로 스크롤 바 (카드를 누르면 해당 블로그 글로 이동)
