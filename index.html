@@ -1,0 +1,812 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B">
+<title>박목수의 세상구경 지도 — 전국 여행·숙소 핫이슈</title>
+<meta name="description" content="「박목수의 세상구경」 전국 여행 지도 — 지금 뜨는 핫이슈를 좌우로 넘기고, 대한민국 지도에서 강원·전북(무주)·해외(튀르키예)의 인기 명소와 숙소 특가 링크를 확인하세요.">
+<style>
+  :root{
+    --paper:#FAF6EE;
+    --paper-2:#F3ECE0;
+    --card:#FFFDF9;
+    --ink:#13314A;
+    --ink-2:#415A6E;
+    --ink-3:#74838F;
+    --teal:#0E7C7B;
+    --teal-d:#0A5F6A;
+    --teal-l:#E3F4F0;
+    --teal-m:#AFE0D8;
+    --coral:#EF6A4C;
+    --coral-d:#DD5237;
+    --gold:#E0A536;
+    --gold-d:#8A5A08;
+    --line:rgba(19,49,74,.10);
+    --line-2:rgba(19,49,74,.17);
+    --sans:"Noto Sans KR","Noto Sans CJK KR","Pretendard","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    --serif:"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang",serif;
+    --shadow:0 24px 50px -38px rgba(16,50,74,.55);
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  body{
+    margin:0; min-height:100vh; color:var(--ink); font-family:var(--sans); font-size:15px; line-height:1.5;
+    background:
+      radial-gradient(900px 420px at 88% -80px, rgba(35,169,160,.12), transparent 70%),
+      radial-gradient(720px 380px at -8% 34%, rgba(224,165,54,.10), transparent 70%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased; overflow-x:hidden;
+  }
+  a{color:inherit}
+  button{font-family:inherit}
+  .wrap{width:100%; max-width:1280px; margin:0 auto; padding:0 28px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+  /* ───────── 상단 바 · 제휴 고지 ───────── */
+  .topbar-in{display:flex; align-items:center; justify-content:space-between; gap:16px; height:58px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; min-width:0}
+  .brand-mark{width:38px; height:38px; border-radius:12px; flex:none; display:grid; place-items:center;
+    background:linear-gradient(140deg,#1DA79E,#0A6673); box-shadow:0 8px 16px -8px rgba(10,102,115,.7)}
+  .brand-mark svg{width:23px; height:23px}
+  .brand-text{display:flex; flex-direction:column; min-width:0}
+  .brand-name{margin:0; font-family:var(--serif); font-size:21px; font-weight:800; line-height:1.15; letter-spacing:-.01em;
+    display:flex; align-items:center; gap:7px; white-space:nowrap}
+  .brand-name em{font-style:normal; font-family:var(--sans); font-size:11.5px; font-weight:800; letter-spacing:.03em; color:var(--gold-d);
+    background:linear-gradient(135deg,#FFE9B5,#FFD47C); padding:2px 8px; border-radius:999px}
+  .brand-sub{font-size:11.5px; color:var(--ink-3); letter-spacing:.02em; margin-top:1px}
+  .top-link{display:inline-flex; align-items:center; gap:6px; flex:none; font-size:12.5px; font-weight:700; color:var(--ink);
+    text-decoration:none; border:1px solid var(--line-2); padding:7px 13px; border-radius:999px; background:rgba(255,253,249,.78); transition:.2s}
+  .top-link:hover{background:var(--ink); color:#fff; border-color:var(--ink)}
+  .top-link span{font-size:11px}
+  .disclosure{background:#FFF3DF; border-top:1px solid #F4E3C8; border-bottom:1px solid #EBD9B9; color:#77561F;
+    font-size:12px; text-align:center; padding:5px 16px; line-height:1.5}
+  .disclosure svg{width:13px; height:13px; vertical-align:-2px; margin-right:4px}
+
+  /* ───────── ① 지금 뜨는 핫이슈 (가로 스크롤) ───────── */
+  .hot{padding:10px 0 6px}
+  .hot-head{display:flex; align-items:flex-end; justify-content:space-between; gap:12px; margin-bottom:8px}
+  .hot-head > div{min-width:0}
+  .hot-title{margin:0; font-family:var(--serif); font-size:22px; font-weight:800; letter-spacing:-.01em; line-height:1.2;
+    display:flex; align-items:center; gap:8px}
+  .hot-title .live-dot{width:9px; height:9px; border-radius:50%; background:var(--coral); flex:none; animation:livePulse 1.9s ease-out infinite}
+  .hot-title b{color:var(--coral-d)}
+  .hot-sub{margin:3px 0 0; font-size:12px; color:var(--ink-3)}
+  .hot-sub .swipe{display:inline-flex; align-items:center; gap:3px; margin-left:6px; color:var(--teal-d); font-weight:700}
+  .hot-sub .mob{display:none}
+  .hot-nav{display:flex; gap:8px; flex:none}
+  .nav-btn{width:34px; height:34px; border-radius:50%; border:1px solid var(--line-2); background:var(--card); color:var(--ink);
+    display:grid; place-items:center; cursor:pointer; transition:.2s; padding:0}
+  .nav-btn svg{width:15px; height:15px}
+  .nav-btn:hover:not(:disabled){background:var(--ink); color:#fff; border-color:var(--ink)}
+  .nav-btn:disabled{opacity:.3; cursor:default}
+  .hot-track-wrap{position:relative}
+  .hot-track{display:flex; gap:14px; overflow-x:auto; overflow-y:hidden; scroll-snap-type:x proximity; scroll-behavior:smooth;
+    padding:2px 2px 6px; margin:0 -2px; scrollbar-width:none; outline:none; cursor:grab}
+  .hot-track::-webkit-scrollbar{display:none}
+  .hot-track.dragging{scroll-behavior:auto; scroll-snap-type:none; cursor:grabbing}
+  .hot-track.dragging .hot-card{pointer-events:none}
+  .hot-track:focus-visible{box-shadow:0 0 0 2px rgba(14,124,123,.4); border-radius:16px}
+  .hot-card{position:relative; flex:0 0 272px; height:172px; border-radius:16px; overflow:hidden; scroll-snap-align:start;
+    text-decoration:none; color:#fff; background:#1d3346; box-shadow:0 14px 26px -20px rgba(12,40,60,.75); isolation:isolate;
+    -webkit-user-drag:none; user-select:none}
+  .hot-card img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .55s ease; pointer-events:none}
+  .hot-card::after{content:""; position:absolute; inset:0; z-index:1;
+    background:linear-gradient(180deg, rgba(8,24,38,.22) 0%, rgba(8,24,38,0) 30%, rgba(8,24,38,0) 42%, rgba(8,24,38,.8) 100%)}
+  .hot-card:hover img{transform:scale(1.06)}
+  .hot-card:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
+  .hot-badge{position:absolute; top:10px; left:10px; z-index:2; display:inline-flex; align-items:center; gap:5px;
+    background:rgba(255,253,247,.94); color:var(--ink); font-size:11px; font-weight:800; padding:4px 9px; border-radius:999px;
+    letter-spacing:.01em; box-shadow:0 2px 8px rgba(8,24,38,.2)}
+  .hot-badge i{width:6px; height:6px; border-radius:50%; display:block}
+  .hot-arrow{position:absolute; top:10px; right:10px; z-index:2; width:26px; height:26px; border-radius:50%;
+    background:rgba(8,24,38,.42); display:grid; place-items:center; font-size:13px; font-weight:700; color:#fff; transition:.2s}
+  .hot-card:hover .hot-arrow{background:var(--coral)}
+  .hot-body{position:absolute; left:14px; right:12px; bottom:11px; z-index:2}
+  .hot-body h3{margin:0; font-size:16px; line-height:1.3; font-weight:800; letter-spacing:-.01em; text-shadow:0 1px 8px rgba(0,0,0,.35);
+    display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .hot-body p{margin:3px 0 0; font-size:11.5px; color:rgba(255,255,255,.88); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .hot-fade{position:absolute; top:0; bottom:6px; width:46px; pointer-events:none; opacity:0; transition:opacity .2s; z-index:3}
+  .hot-fade.left{left:-2px; background:linear-gradient(270deg, rgba(250,246,238,0) 0%, var(--paper) 88%)}
+  .hot-fade.right{right:-2px; background:linear-gradient(90deg, rgba(250,246,238,0) 0%, var(--paper) 88%)}
+  .hot-fade.show{opacity:1}
+
+  /* ───────── ② 지도 + ③ 지역 패널 ───────── */
+  .explorer{padding:4px 0 24px}
+  .explorer-grid{display:grid; grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr); gap:20px; align-items:stretch}
+  .map-card{position:relative; display:flex; flex-direction:column; min-width:0; padding:14px 18px 10px; border-radius:22px;
+    background:linear-gradient(180deg,#FFFDF9 0%,#FBF8F1 100%); border:1px solid var(--line); box-shadow:var(--shadow)}
+  .map-head{display:flex; align-items:flex-start; justify-content:space-between; gap:10px}
+  .eyebrow{margin:0; font-size:10.5px; font-weight:800; letter-spacing:.15em; color:var(--teal)}
+  .map-head h2{margin:2px 0 0; font-size:16.5px; font-weight:800; letter-spacing:-.015em; line-height:1.3}
+  .legend{display:flex; gap:10px; align-items:center; padding-top:4px; flex:none}
+  .legend span{display:inline-flex; align-items:center; gap:5px; font-size:11.5px; color:var(--ink-2); white-space:nowrap}
+  .legend i{width:10px; height:10px; border-radius:3px; display:block; flex:none}
+  .legend .sw.on{background:#9AD8CF; border:1.5px solid var(--teal); box-sizing:border-box}
+  .legend .sw.soon{background:#E3DED3; border:1.5px solid #CDC6B7; box-sizing:border-box}
+  .legend b{color:var(--ink); font-weight:800}
+  .map-stage{position:relative; flex:1; display:flex; align-items:center; margin-top:2px; min-height:0}
+  .map-box{position:relative; flex:none; height:392px; max-width:100%; aspect-ratio:365/388; margin-left:4px}
+  .kr-map{position:absolute; inset:0; width:100%; height:100%; display:block; overflow:visible}
+  .prov{fill:url(#landWarm); stroke:#FCF9F2; stroke-width:1.3; stroke-linejoin:round; vector-effect:non-scaling-stroke;
+    transition:fill .25s ease; cursor:pointer}
+  .prov.soon:hover,.prov.soon.is-hover{fill:#D4CEBF}
+  .prov.on{fill:var(--teal-m)}
+  .prov.on:hover,.prov.on.is-hover{fill:#93D3CA}
+  .prov.sel{fill:url(#tealGrad)}
+  .prov-label{font-family:var(--sans); font-size:11px; font-weight:700; fill:#9C9587; text-anchor:middle; letter-spacing:-.01em;
+    paint-order:stroke; stroke:rgba(252,249,242,.85); stroke-width:2.6px; stroke-linejoin:round; pointer-events:none; user-select:none}
+  .prov-label.small{font-size:8.5px; font-weight:600; fill:#A8A193}
+  .pin-layer,.dot-layer{position:absolute; inset:0; pointer-events:none}
+  .pin{position:absolute; width:34px; height:34px; margin:-17px 0 0 -17px; padding:0; border:0; background:none; cursor:pointer;
+    pointer-events:auto; border-radius:50%; -webkit-tap-highlight-color:transparent}
+  .pin:focus-visible{outline:none}
+  .pin:focus-visible .pin-chip{outline:2px solid var(--coral); outline-offset:2px}
+  .pin-dot{position:absolute; left:50%; top:50%; width:15px; height:15px; border-radius:50%; transform:translate(-50%,-50%);
+    background:#fff; border:3.5px solid var(--teal); box-sizing:border-box; box-shadow:0 2px 6px rgba(10,60,70,.35); transition:.2s}
+  .pin-pulse{position:absolute; left:50%; top:50%; width:15px; height:15px; border-radius:50%; transform:translate(-50%,-50%);
+    border:2px solid rgba(239,106,76,.75); opacity:0; pointer-events:none}
+  .pin.is-on .pin-dot{background:var(--coral); border-color:#fff; box-shadow:0 2px 8px rgba(10,60,70,.45)}
+  .pin.is-on .pin-pulse{animation:pinPulse 2.1s ease-out infinite}
+  .pin:hover .pin-dot{transform:translate(-50%,-50%) scale(1.12)}
+  .pin-chip{position:absolute; top:50%; transform:translateY(-50%); white-space:nowrap; display:inline-flex; align-items:center;
+    background:#fff; color:#0D4F56; font-size:13px; font-weight:800; line-height:1; padding:6px 10px; border-radius:999px;
+    box-shadow:0 5px 12px -3px rgba(10,60,70,.3), inset 0 0 0 1px rgba(14,124,123,.2); transition:.2s; pointer-events:none}
+  .pin[data-chip="left"] .pin-chip{right:24px}
+  .pin[data-chip="right"] .pin-chip{left:24px}
+  .pin:hover .pin-chip{box-shadow:0 6px 14px -3px rgba(10,60,70,.4), inset 0 0 0 1.5px rgba(14,124,123,.55)}
+  .pin.is-on .pin-chip{background:var(--ink); color:#fff; box-shadow:0 7px 14px -4px rgba(8,30,50,.55)}
+  .spot-dot{position:absolute; width:0; height:0; pointer-events:none}
+  .spot-dot::before{content:""; position:absolute; left:-4.5px; top:-4.5px; width:9px; height:9px; border-radius:50%;
+    background:var(--coral); border:2px solid #fff; box-sizing:border-box; box-shadow:0 1px 4px rgba(0,0,0,.28)}
+  .spot-dot > span{position:absolute; left:9px; top:50%; transform:translateY(-50%); white-space:nowrap; font-size:11px; font-weight:700;
+    color:#0D4F56; background:rgba(255,253,249,.95); padding:3px 7px; border-radius:999px; line-height:1.15;
+    box-shadow:0 1px 5px rgba(10,60,70,.2), inset 0 0 0 1px rgba(14,124,123,.14)}
+  .spot-dot.below > span{left:5px; top:7px; transform:none}
+  .overseas-chip{position:absolute; top:2px; right:0; display:inline-flex; align-items:center; gap:7px; cursor:pointer;
+    background:linear-gradient(135deg,#FFF6E4,#FFE9C2); border:1px solid #EFCF8E; color:#6B4708; font-size:13px; font-weight:800;
+    line-height:1.1; padding:9px 12px; border-radius:14px; box-shadow:0 10px 18px -14px rgba(120,80,10,.65); transition:.2s}
+  .overseas-chip svg{width:15px; height:15px; flex:none}
+  .overseas-chip small{font-size:11px; font-weight:700; color:#9A7426}
+  .overseas-chip:hover{transform:translateY(-1px); background:linear-gradient(135deg,#FFE9C2,#FFD98F)}
+  .overseas-chip:focus-visible{outline:2px solid var(--coral); outline-offset:2px}
+  .overseas-chip.is-on{background:linear-gradient(135deg,#F27455,#E1553A); border-color:#E1553A; color:#fff}
+  .overseas-chip.is-on small{color:rgba(255,255,255,.88)}
+  .compass{position:absolute; right:10px; bottom:8px; width:64px; pointer-events:none; user-select:none; opacity:.92}
+  .compass svg{display:block; width:100%; height:auto; overflow:visible}
+  .compass text{font-family:var(--sans)}
+  .map-foot{display:flex; align-items:center; justify-content:space-between; gap:10px; padding-top:7px}
+  .seg{display:inline-flex; background:#EFEADD; border-radius:999px; padding:3px; gap:2px; max-width:100%}
+  .seg-btn{display:inline-flex; align-items:center; gap:5px; border:0; background:transparent; font-size:12.5px; font-weight:700;
+    color:#5A6873; padding:7px 12px; border-radius:999px; cursor:pointer; transition:.2s; white-space:nowrap}
+  .seg-btn svg{width:13px; height:13px}
+  .seg-btn:hover{color:var(--ink)}
+  .seg-btn:focus-visible{outline:2px solid var(--coral); outline-offset:1px}
+  .seg-btn[aria-pressed="true"]{background:#fff; color:var(--teal-d); box-shadow:0 2px 6px rgba(19,49,74,.14)}
+  .map-hint{margin:0; font-size:11px; color:var(--ink-3); white-space:nowrap}
+
+  .region-panel{position:relative; min-width:0; overflow:hidden; display:flex; flex-direction:column;
+    padding:15px 19px 13px; border-radius:22px; background:var(--card); border:1px solid var(--line); box-shadow:var(--shadow)}
+  .region-panel::before{content:""; position:absolute; right:-70px; top:-80px; width:240px; height:240px; border-radius:50%;
+    background:radial-gradient(circle, rgba(35,169,160,.13), rgba(35,169,160,0) 70%); pointer-events:none}
+  .rp-inner{position:relative; display:flex; flex-direction:column; flex:1; min-height:0; animation:panelIn .3s ease both}
+  .rp-kicker{display:flex; align-items:center; gap:8px; font-size:11.5px; color:var(--ink-3)}
+  .badge-live{display:inline-flex; align-items:center; gap:5px; background:var(--teal-l); color:var(--teal-d); font-weight:800;
+    font-size:11px; padding:3px 9px; border-radius:999px}
+  .badge-live i{width:6px; height:6px; border-radius:50%; background:#17A398; display:block}
+  .rp-title{margin:6px 0 0; font-family:var(--serif); font-size:27px; line-height:1.15; font-weight:800; letter-spacing:-.02em;
+    display:flex; align-items:baseline; gap:9px; flex-wrap:wrap}
+  .rp-title small{font-family:var(--sans); font-size:13px; font-weight:700; color:var(--teal); letter-spacing:0}
+  .rp-desc{margin:4px 0 0; font-size:13.5px; color:var(--ink-2); line-height:1.55}
+  .rp-body{margin-top:8px; display:flex; flex-direction:column; flex:1; min-height:0}
+  .rp-sub{margin:0 0 6px; display:flex; align-items:baseline; gap:7px; font-size:12.5px; font-weight:800; color:var(--ink)}
+  .rp-sub small{font-size:11px; font-weight:600; color:var(--ink-3)}
+  .spot-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px}
+  .spot{display:grid; grid-template-columns:80px minmax(0,1fr) 22px; align-items:center; gap:11px; padding:4px 8px 4px 4px;
+    border-radius:14px; background:#FBF9F4; border:1px solid #EFEBE1; text-decoration:none; color:inherit; transition:.2s}
+  .spot:hover{background:#fff; border-color:rgba(14,124,123,.35); box-shadow:0 10px 18px -14px rgba(16,50,74,.5); transform:translateY(-1px)}
+  .spot:focus-visible{outline:2px solid var(--coral); outline-offset:1px}
+  .spot-thumb{display:block; width:80px; height:52px; border-radius:10px; overflow:hidden; background:#E7E3DA}
+  .spot-thumb img{width:100%; height:100%; object-fit:cover; display:block}
+  .spot-txt{display:flex; flex-direction:column; gap:2px; min-width:0}
+  .spot-txt strong{font-size:15px; font-weight:800; letter-spacing:-.01em; color:var(--ink); line-height:1.3; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .spot-txt em{font-style:normal; font-size:12px; color:var(--ink-3); line-height:1.4; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+  .spot-go{width:22px; height:22px; border-radius:50%; background:var(--teal-l); color:var(--teal-d); display:grid; place-items:center;
+    font-size:13px; font-weight:800; transition:.2s}
+  .spot:hover .spot-go{background:var(--coral); color:#fff}
+  .guide-row{display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:7px}
+  .guide-label{font-size:11.5px; font-weight:800; color:var(--ink-3); margin-right:2px}
+  .guide-link{display:inline-flex; align-items:center; gap:3px; font-size:11.5px; font-weight:700; color:var(--teal-d); text-decoration:none;
+    background:#F1F8F6; border:1px solid #D7EDE8; padding:4px 9px; border-radius:999px; transition:.2s}
+  .guide-link:hover{background:var(--teal); color:#fff; border-color:var(--teal)}
+  .stay-box{margin-top:auto; padding:10px 12px 9px; border-radius:16px; background:linear-gradient(135deg,#FFF7E9,#FFFCF5 72%);
+    border:1px solid #F1E0C1}
+  .guide-row + .stay-box{margin-top:auto}
+  .stay-top{display:flex; align-items:center; gap:9px}
+  .stay-ico{width:32px; height:32px; border-radius:10px; background:#fff; border:1px solid #F0DDBB; display:grid; place-items:center; color:#B47616; flex:none}
+  .stay-ico svg{width:18px; height:18px}
+  .stay-txt{display:flex; flex-direction:column; line-height:1.32; min-width:0}
+  .stay-txt strong{font-size:13.5px; font-weight:800; color:var(--ink)}
+  .stay-txt span{font-size:11px; color:#8A6B39}
+  .stay-btns{display:flex; gap:7px; margin-top:8px; flex-wrap:wrap}
+  .stay-btn{flex:1 1 170px; display:inline-flex; align-items:center; justify-content:center; gap:5px; min-height:38px; padding:5px 12px;
+    border-radius:12px; font-size:13.5px; font-weight:800; text-decoration:none; text-align:center; line-height:1.25; transition:.2s}
+  .stay-btn.primary{background:linear-gradient(135deg,#F47455,#E1553A); color:#fff; box-shadow:0 12px 18px -13px rgba(225,85,58,.95)}
+  .stay-btn.primary:hover{filter:brightness(1.06); transform:translateY(-1px)}
+  .stay-btn.secondary{background:#fff; color:var(--ink); border:1px solid rgba(19,49,74,.22)}
+  .stay-btn.secondary:hover{border-color:var(--ink); background:#F7FBFB}
+  .stay-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
+  .stay-note{margin:6px 0 0; font-size:10.8px; line-height:1.45; color:#8E7B62}
+
+  /* ───────── 하단 고지 ───────── */
+  footer{margin-top:2px; border-top:1px solid var(--line); background:#F5F0E5}
+  .foot-in{padding:15px 28px 22px; text-align:center}
+  .foot-in p{margin:0}
+  .foot-brand{font-family:var(--serif); font-weight:800; font-size:14px; color:var(--ink)}
+  .foot-disc{margin-top:5px !important; font-size:12px; color:#6B5A3E}
+  .foot-meta{margin-top:4px !important; font-size:11px; color:var(--ink-3); line-height:1.55}
+
+  /* ───────── 토스트 ───────── */
+  .toast{position:fixed; left:50%; bottom:26px; z-index:60; transform:translate(-50%,16px); opacity:0; pointer-events:none;
+    max-width:calc(100vw - 28px); background:rgba(19,49,74,.95); color:#fff; font-size:13.5px; font-weight:600;
+    padding:11px 18px; border-radius:999px; box-shadow:0 16px 30px -12px rgba(8,30,50,.65); transition:opacity .25s, transform .25s;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .toast.show{opacity:1; transform:translate(-50%,0)}
+  .toast b{color:#FFD98F; font-weight:800}
+
+  @keyframes livePulse{0%{box-shadow:0 0 0 0 rgba(239,106,76,.45)}70%{box-shadow:0 0 0 8px rgba(239,106,76,0)}100%{box-shadow:0 0 0 0 rgba(239,106,76,0)}}
+  @keyframes pinPulse{0%{transform:translate(-50%,-50%) scale(1); opacity:.85}100%{transform:translate(-54%,-50%) scale(3.4); opacity:0}}
+  @keyframes panelIn{from{opacity:0; transform:translateY(7px)}to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion: reduce){*{animation:none !important; transition:none !important}}
+
+  /* ───────── 반응형 ───────── */
+  @media (max-width: 1040px){
+    .explorer-grid{grid-template-columns:1fr; gap:14px; max-width:880px; margin-left:auto; margin-right:auto}
+    .map-box{height:440px; margin:0 auto}
+    .overseas-chip{right:4px}
+    .map-hint{display:none}
+  }
+  @media (max-width: 680px){
+    .wrap{padding:0 14px}
+    .topbar-in{height:50px; gap:8px}
+    .brand{gap:8px}
+    .brand-mark{width:32px; height:32px; border-radius:10px}
+    .brand-mark svg{width:19px; height:19px}
+    .brand-name{font-size:17px; gap:5px}
+    .brand-name em{font-size:9.5px; padding:2px 6px}
+    .brand-sub{display:none}
+    .top-link{padding:6px 10px; font-size:11px; gap:3px}
+    .top-link .long{display:none}
+    .disclosure{font-size:10.5px; padding:5px 12px; line-height:1.45}
+    .hot{padding:9px 0 3px}
+    .hot-head{align-items:center; margin-bottom:5px}
+    .hot-title{font-size:18px; gap:6px}
+    .hot-sub{font-size:10.5px; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+    .hot-sub .desk{display:none}
+    .hot-sub .lead.desk{display:none}
+    .hot-sub .mob{display:inline}
+    .hot-sub .swipe{margin-left:2px}
+    .nav-btn{width:30px; height:30px}
+    .hot-track{gap:10px; padding-bottom:5px}
+    .hot-card{flex-basis:228px; height:130px; border-radius:14px}
+    .hot-badge{top:8px; left:8px; font-size:10px; padding:3px 7px}
+    .hot-arrow{top:8px; right:8px; width:22px; height:22px; font-size:11px}
+    .hot-body{left:11px; right:9px; bottom:9px}
+    .hot-body h3{font-size:13.5px}
+    .hot-body p{font-size:10.5px; margin-top:2px}
+    .hot-fade{width:36px}
+    .explorer{padding:2px 0 14px}
+    .explorer-grid{gap:12px}
+    .map-card{padding:11px 12px 9px; border-radius:18px}
+    .eyebrow{font-size:10px}
+    .map-head h2{font-size:14.5px}
+    .legend{gap:7px; padding-top:2px}
+    .legend span{font-size:10px; gap:3px}
+    .legend i{width:8px; height:8px}
+    .map-stage{margin-top:0; align-items:flex-start}
+    .map-box{height:236px; margin:0 0 0 4px}
+    .overseas-chip{display:none}
+    .compass{width:44px; right:6px; bottom:6px}
+    .prov-label{font-size:16px}
+    .prov-label.small{font-size:12px}
+    .pin-chip{font-size:12px; padding:5px 8px}
+    .pin[data-chip="left"] .pin-chip{right:21px}
+    .pin[data-chip="right"] .pin-chip{left:21px}
+    .pin-dot{width:13px; height:13px; border-width:3px}
+    .spot-dot > span{font-size:10.5px; padding:3px 6px}
+    .map-foot{padding-top:6px; justify-content:center}
+    .seg{width:100%; justify-content:center}
+    .seg-btn{flex:1; justify-content:center; font-size:12px; padding:7px 6px}
+    .region-panel{padding:13px 13px 12px; border-radius:18px}
+    .rp-title{font-size:22px; gap:6px}
+    .rp-title small{font-size:11.5px}
+    .rp-desc{font-size:12.5px; line-height:1.5}
+    .spot{grid-template-columns:70px minmax(0,1fr) 20px; gap:9px}
+    .spot-thumb{width:70px; height:48px}
+    .spot-txt strong{font-size:14px}
+    .spot-txt em{font-size:11.5px}
+    .stay-btn{font-size:12.5px; height:38px; flex-basis:100%}
+    .foot-in{padding:13px 16px 20px}
+    .foot-meta{font-size:10.5px}
+  }
+  @media (max-width: 350px){
+    .seg-btn{font-size:10.5px; padding:6px 4px; gap:3px}
+    .brand-name{font-size:15.5px}
+    .top-link{padding:5px 8px; font-size:10.5px}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="https://mjb-travel.blogspot.com/" target="_blank" rel="noopener" aria-label="박목수의 세상구경 블로그로 이동">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8.6" stroke="#fff" stroke-width="1.8"/><path d="M15.8 8.2 13.6 13.6 8.2 15.8 10.4 10.4Z" fill="#fff"/><circle cx="12" cy="12" r="1.1" fill="#0A6673"/></svg>
+      </span>
+      <span class="brand-text">
+        <h1 class="brand-name">박목수의 세상구경 <em>지도</em></h1>
+        <span class="brand-sub">전국 여행 · 숙소 핫이슈 지도</span>
+      </span>
+    </a>
+    <a class="top-link" href="https://mjb-travel.blogspot.com/" target="_blank" rel="noopener">
+      <span><span class="long">세상구경 </span>블로그</span> <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <div class="disclosure" role="note">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="7.6" r="1" fill="currentColor" stroke="none"/></svg>이 페이지에는 제휴 마케팅 링크가 포함되어 있으며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.
+  </div>
+</header>
+
+<main>
+  <!-- ① 지금 뜨는 핫이슈 -->
+  <section class="hot" aria-labelledby="hot-title">
+    <div class="wrap">
+      <div class="hot-head">
+        <div>
+          <h2 class="hot-title" id="hot-title"><span class="live-dot" aria-hidden="true"></span>지금 뜨는 <b>핫이슈</b></h2>
+          <p class="hot-sub"><span class="lead desk">이번 주 「박목수의 세상구경」에서 골라 본 핫이슈 글</span><span class="lead mob">이번 주 골라 본 핫이슈</span><span class="swipe"><span class="desk">← → 좌우로 밀어 보세요</span><span class="mob">밀어 보세요 →</span></span></p>
+        </div>
+        <div class="hot-nav">
+          <button class="nav-btn" id="hot-prev" type="button" aria-label="이전 핫이슈">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5 8 12l7 7"/></svg>
+          </button>
+          <button class="nav-btn" id="hot-next" type="button" aria-label="다음 핫이슈">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+      <div class="hot-track-wrap">
+        <div class="hot-track" id="hot-track" tabindex="0" aria-label="지금 뜨는 핫이슈 가로 목록 — 좌우 화살표로 이동"></div>
+        <div class="hot-fade left" id="hot-fade-l" aria-hidden="true"></div>
+        <div class="hot-fade right" id="hot-fade-r" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ② 대한민국 지도 + ③ 지역 패널 -->
+  <section class="explorer" id="map-section" aria-labelledby="map-title">
+    <div class="wrap explorer-grid">
+      <div class="map-card">
+        <div class="map-head">
+          <div>
+            <p class="eyebrow">대한민국 여행 지도</p>
+            <h2 id="map-title">지역을 눌러 명소 · 숙소 보기</h2>
+          </div>
+          <div class="legend" aria-label="지도 범례">
+            <span><i class="sw on"></i>여행 가능 <b id="lg-open">2</b></span>
+            <span><i class="sw soon"></i>곧 업데이트 <b id="lg-soon">5</b></span>
+          </div>
+        </div>
+        <div class="map-stage">
+          <div class="map-box" id="map-box">
+            <svg class="kr-map" id="kr-map" viewBox="0 0 365 388" role="img" aria-label="대한민국 시·도 지도. 강원과 전북·무주는 지금 여행 가능, 나머지 지역은 준비 중입니다.">
+  <defs>
+    <linearGradient id="tealGrad" x1="0" y1="0" x2="0.9" y2="1"><stop offset="0" stop-color="#23A9A0"/><stop offset="1" stop-color="#0A6773"/></linearGradient>
+    <linearGradient id="landWarm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ECE8DF"/><stop offset="1" stop-color="#E4DFD3"/></linearGradient>
+  </defs>
+  <g id="prov-layer">
+    <path class="prov" data-group="capital" data-code="11" data-name="서울특별시" d="M144.8 75.4 L148.8 76.1 L148.6 78.9 L150.0 81.8 L149.3 85.1 L153.3 83.4 L153.6 85.9 L151.6 87.5 L151.3 88.6 L152.4 89.0 L151.6 90.5 L147.4 93.7 L145.5 93.1 L145.4 91.3 L144.3 92.0 L143.7 91.2 L141.5 93.0 L139.6 92.3 L138.2 93.4 L136.4 89.3 L133.3 90.7 L133.7 86.2 L132.2 86.5 L130.6 85.2 L132.7 81.8 L135.5 84.1 L138.0 82.9 L138.3 78.8 L140.6 78.1 L141.2 80.2 L142.7 79.7 L143.1 76.7 L144.8 75.4Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="21" data-name="부산광역시" d="M251.3 255.6 L251.1 251.7 L249.8 253.9 L249.9 251.5 L247.8 253.6 L247.9 250.8 L247.2 253.6 L244.7 253.4 L243.7 252.4 L244.9 251.8 L244.6 250.5 L242.3 248.2 L246.3 247.6 L246.8 248.6 L246.9 244.7 L253.0 243.2 L254.3 240.3 L259.5 238.2 L261.0 235.1 L260.1 233.9 L263.2 235.1 L264.5 232.5 L268.2 232.6 L270.4 236.9 L268.0 237.5 L265.9 246.3 L263.6 248.4 L260.1 248.6 L259.6 249.9 L260.6 251.4 L259.6 252.7 L256.5 250.4 L254.4 255.3 L253.7 253.1 L253.9 255.6 L252.1 255.1 L251.7 256.8 L251.3 255.6Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="22" data-name="대구광역시" d="M236.8 189.9 L239.6 192.8 L239.1 195.7 L240.4 198.6 L239.8 200.6 L238.3 200.7 L238.0 204.1 L236.1 205.2 L236.6 209.3 L232.9 211.2 L232.2 208.7 L229.6 208.9 L227.6 210.5 L226.4 215.5 L223.1 215.5 L219.1 217.6 L220.6 215.1 L217.9 211.1 L222.3 211.0 L222.3 209.6 L219.6 207.3 L221.7 203.9 L225.1 203.3 L223.3 201.4 L219.6 201.0 L220.5 197.8 L223.5 194.8 L224.8 195.4 L224.3 197.8 L226.1 198.7 L227.9 195.4 L227.6 192.3 L229.0 193.6 L232.6 190.5 L236.8 189.9Z"/>
+    <path class="prov" data-group="capital" data-code="23" data-name="인천광역시" d="M124.6 79.6 L129.9 83.5 L132.2 83.4 L129.3 88.4 L131.5 92.0 L128.2 96.9 L126.2 96.7 L124.5 99.6 L120.5 100.0 L121.3 99.3 L120.6 98.8 L124.5 98.8 L122.1 96.6 L121.8 94.1 L123.6 94.3 L122.1 93.7 L122.2 92.1 L121.2 93.2 L121.0 91.5 L122.9 91.8 L121.3 90.8 L122.9 89.5 L123.6 90.2 L123.7 88.7 L121.8 89.2 L121.9 85.3 L120.1 83.0 L122.9 82.0 L124.6 79.6Z"/>
+    <path class="prov" data-group="capital" data-code="23" data-name="인천광역시" d="M112.7 66.9 L116.4 69.7 L117.5 72.1 L117.0 77.1 L118.4 80.9 L117.1 81.4 L117.0 83.5 L116.7 82.2 L110.8 82.6 L108.9 81.2 L108.6 79.8 L111.1 78.6 L110.0 75.7 L107.8 74.3 L107.7 69.3 L110.1 67.0 L112.7 66.9Z"/>
+    <path class="prov" data-group="jeonnam" data-code="24" data-name="광주광역시" d="M130.5 241.5 L130.1 243.0 L132.8 244.1 L136.9 241.9 L139.6 241.8 L141.8 246.6 L143.5 246.1 L144.8 247.3 L142.9 252.5 L140.8 254.0 L139.2 252.7 L135.6 253.6 L132.9 255.5 L130.2 255.0 L131.0 254.2 L128.8 251.3 L125.2 251.8 L124.0 249.0 L125.5 247.2 L124.5 245.9 L125.8 246.0 L126.3 244.3 L128.0 244.5 L129.1 241.8 L130.5 241.5Z"/>
+    <path class="prov" data-group="chungcheong" data-code="25" data-name="대전광역시" d="M165.5 157.7 L165.9 160.0 L168.4 160.4 L170.2 158.6 L169.8 159.9 L171.3 160.2 L171.1 163.2 L172.4 162.2 L174.3 163.9 L172.4 164.6 L171.1 167.9 L170.5 175.1 L167.8 177.7 L164.8 175.0 L165.0 173.1 L163.5 172.7 L163.6 176.0 L161.9 178.5 L160.9 175.9 L159.0 174.9 L159.6 173.0 L157.1 171.2 L158.9 167.5 L159.1 162.8 L162.3 161.7 L163.3 157.7 L164.6 156.9 L165.5 157.7Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="26" data-name="울산광역시" d="M262.3 210.3 L265.0 209.9 L267.7 211.3 L267.6 214.0 L269.9 215.2 L273.0 212.8 L278.3 214.7 L279.1 219.1 L278.2 224.4 L277.4 224.2 L278.0 225.5 L275.9 226.9 L274.3 222.4 L274.9 224.8 L273.5 224.7 L275.1 226.4 L273.8 228.1 L271.8 225.9 L274.1 229.6 L273.0 229.9 L272.5 233.2 L273.4 234.7 L270.5 236.6 L268.9 235.7 L268.2 232.6 L264.6 232.6 L265.6 231.2 L264.4 229.1 L262.7 229.6 L259.4 225.2 L256.5 224.0 L256.6 222.8 L253.3 223.1 L252.0 221.1 L254.8 218.8 L253.9 216.6 L256.1 214.7 L258.0 215.2 L258.0 211.6 L261.4 209.7 L262.3 210.3Z"/>
+    <path class="prov" data-group="chungcheong" data-code="29" data-name="세종특별자치시" d="M153.0 141.3 L160.3 144.4 L158.7 147.5 L159.6 147.7 L160.0 151.1 L162.1 152.7 L164.3 152.3 L164.7 154.1 L165.8 154.4 L166.1 157.2 L163.3 157.7 L163.1 160.3 L161.5 162.3 L157.3 163.3 L154.5 161.0 L154.2 157.7 L152.9 156.3 L155.0 151.7 L152.1 149.8 L152.4 144.0 L150.6 142.8 L153.0 141.3Z"/>
+    <path class="prov" data-group="capital" data-code="31" data-name="경기도" d="M129.4 120.4 L130.1 119.2 L125.6 115.0 L125.9 113.2 L124.8 113.6 L126.8 112.7 L124.3 112.4 L125.4 110.1 L124.3 110.5 L124.5 104.6 L123.3 103.4 L124.9 103.1 L123.1 103.6 L124.9 103.1 L124.9 104.1 L126.2 103.9 L125.9 105.5 L130.1 105.7 L131.6 107.3 L132.0 104.8 L133.1 104.8 L132.8 103.0 L134.6 104.2 L133.5 102.7 L130.8 103.1 L125.4 100.6 L122.4 101.6 L120.3 103.0 L122.9 105.0 L123.8 105.1 L123.2 103.9 L123.8 104.4 L124.4 109.4 L123.1 108.1 L123.0 109.2 L122.7 106.9 L120.9 107.1 L122.4 108.7 L121.3 109.5 L121.6 107.9 L120.2 107.9 L119.5 109.8 L118.3 107.4 L119.8 106.8 L117.8 103.3 L119.4 104.1 L120.0 102.7 L126.5 100.2 L129.4 95.9 L132.1 96.2 L131.9 95.2 L131.7 96.3 L129.7 95.5 L131.5 92.0 L129.4 89.8 L130.7 85.3 L132.2 86.5 L133.7 86.2 L133.3 90.7 L136.4 89.3 L138.2 93.4 L139.6 92.3 L141.5 93.0 L143.7 91.2 L144.3 92.0 L145.4 91.4 L145.5 93.1 L147.1 93.8 L152.2 89.7 L151.2 88.4 L152.5 85.9 L153.6 85.9 L153.3 83.4 L149.3 85.1 L150.0 81.8 L148.6 78.9 L148.8 76.1 L145.0 75.3 L143.1 76.7 L142.2 80.0 L141.2 80.2 L140.6 78.1 L138.3 78.8 L138.0 82.9 L135.5 84.1 L132.7 81.8 L132.2 83.4 L129.9 83.5 L124.7 79.6 L122.9 82.0 L119.3 82.1 L117.5 77.1 L117.0 70.1 L117.3 69.2 L121.2 71.2 L125.0 69.9 L124.8 65.8 L126.6 63.9 L125.5 63.8 L125.4 58.0 L133.5 54.8 L135.6 52.8 L136.0 47.6 L138.3 45.6 L141.7 45.6 L140.8 43.9 L142.5 39.5 L143.8 39.9 L145.8 37.3 L149.2 35.9 L149.7 38.8 L152.5 38.7 L153.9 44.0 L155.6 45.5 L159.1 42.5 L159.9 43.0 L158.7 46.5 L160.6 46.9 L161.2 48.5 L164.4 46.9 L166.3 48.0 L167.2 47.1 L168.9 54.1 L173.2 54.9 L173.5 57.2 L176.7 58.0 L176.9 63.4 L175.3 63.5 L172.4 66.5 L173.1 67.8 L172.2 69.1 L173.5 71.3 L171.4 74.0 L174.4 74.0 L173.1 79.3 L174.3 80.2 L176.9 78.7 L182.5 83.1 L187.2 83.2 L190.2 85.5 L185.3 88.7 L187.6 90.9 L187.8 93.8 L186.4 97.7 L185.3 98.0 L184.7 108.1 L181.8 113.4 L178.1 112.4 L178.4 116.2 L176.3 117.0 L176.8 118.3 L175.3 117.8 L174.2 120.2 L172.0 119.0 L169.3 119.3 L168.1 122.2 L165.1 123.2 L165.6 125.2 L164.2 126.5 L159.8 127.6 L159.5 130.1 L151.5 124.9 L149.7 124.9 L148.8 126.9 L143.3 127.4 L138.6 129.7 L133.8 123.6 L131.9 123.3 L132.2 121.2 L129.4 120.4Z"/>
+    <path class="prov" data-group="gangwon" data-code="32" data-name="강원도" d="M238.5 53.3 L246.9 66.6 L256.6 77.0 L256.1 79.8 L259.9 83.6 L259.9 86.5 L261.8 89.1 L260.4 89.6 L261.5 89.2 L263.9 92.0 L264.4 94.7 L267.7 97.1 L268.4 101.1 L273.2 106.9 L272.4 111.1 L273.6 113.0 L268.5 115.0 L266.0 117.9 L266.7 120.3 L263.8 120.1 L262.7 118.3 L258.9 116.1 L256.7 118.5 L249.3 116.7 L247.9 119.9 L245.1 119.5 L244.2 117.6 L241.5 116.7 L239.9 121.0 L232.8 117.0 L231.9 117.7 L228.2 116.9 L225.9 114.4 L221.9 116.0 L219.7 112.2 L217.1 112.2 L214.8 113.8 L213.1 112.1 L216.8 108.4 L213.3 108.8 L210.0 106.0 L207.6 108.4 L205.4 107.0 L204.5 109.0 L200.8 110.1 L199.6 106.3 L197.0 105.5 L194.2 107.6 L194.5 111.7 L193.0 112.8 L191.5 111.8 L186.9 113.2 L184.5 108.7 L184.8 102.8 L185.8 102.1 L185.3 98.0 L186.4 97.7 L187.8 93.8 L187.6 90.9 L185.3 88.7 L190.2 85.4 L187.2 83.2 L182.5 83.1 L176.9 78.7 L173.7 79.9 L173.0 78.7 L174.3 73.4 L171.4 73.7 L173.5 71.3 L172.2 69.1 L173.1 67.8 L172.5 66.1 L176.9 63.4 L177.2 59.0 L173.5 57.2 L173.2 54.9 L168.9 54.1 L167.2 47.1 L166.3 48.0 L164.4 46.9 L161.2 48.5 L160.6 46.9 L158.7 46.5 L159.9 43.0 L159.1 42.5 L155.6 45.5 L153.9 44.0 L152.5 38.7 L149.8 38.9 L148.8 35.8 L150.8 33.6 L152.1 34.3 L156.9 32.3 L160.0 33.7 L164.5 32.0 L168.1 33.4 L168.7 32.7 L170.9 34.6 L175.3 32.1 L181.2 32.9 L186.6 31.2 L188.7 34.3 L194.5 33.9 L198.7 36.2 L199.5 33.6 L202.3 33.9 L207.2 31.7 L214.1 25.3 L215.8 20.1 L215.6 14.6 L218.2 13.2 L221.1 17.2 L221.7 20.5 L224.2 24.4 L223.7 25.6 L231.7 40.4 L230.6 41.8 L231.6 41.2 L232.4 42.6 L232.2 45.0 L238.5 53.3Z"/>
+    <path class="prov" data-group="chungcheong" data-code="33" data-name="충청북도" d="M160.6 141.7 L162.2 141.3 L162.0 139.8 L163.3 139.2 L165.8 140.2 L166.7 139.2 L165.6 136.6 L161.9 134.5 L162.0 132.7 L160.4 132.5 L159.8 127.7 L164.2 126.5 L165.6 125.2 L165.1 123.2 L168.1 122.2 L169.3 119.3 L172.0 119.0 L174.2 120.2 L175.3 117.8 L176.8 118.3 L176.3 117.0 L178.4 116.2 L178.1 112.4 L181.4 113.7 L184.5 108.3 L185.1 111.3 L187.0 113.2 L191.5 111.8 L193.0 112.8 L194.9 111.0 L194.2 107.6 L196.9 105.6 L199.6 106.3 L200.8 110.1 L204.5 109.0 L205.4 107.0 L207.6 108.4 L210.0 106.0 L213.3 108.8 L216.8 108.4 L213.1 112.1 L214.8 113.8 L217.1 112.2 L219.7 112.2 L221.9 116.0 L225.9 114.4 L228.2 116.9 L231.9 117.7 L232.8 117.0 L234.4 118.5 L233.4 120.2 L232.0 119.4 L229.8 120.6 L229.1 123.1 L222.8 127.9 L221.9 131.4 L223.2 133.3 L221.7 135.8 L218.6 136.4 L216.0 135.4 L211.8 131.6 L211.6 133.5 L210.2 133.4 L210.4 135.7 L205.9 134.3 L203.5 136.8 L201.8 135.4 L200.3 140.1 L202.4 142.8 L199.4 141.3 L197.8 142.2 L196.3 140.9 L194.6 144.0 L191.6 144.6 L194.7 145.5 L194.4 150.0 L191.9 146.3 L190.1 147.8 L190.8 149.2 L187.5 150.0 L187.8 151.4 L190.9 152.3 L193.4 156.5 L191.7 157.8 L192.1 162.3 L191.0 164.2 L192.6 166.5 L189.8 169.9 L190.4 172.3 L192.1 172.3 L193.3 170.5 L196.4 173.8 L200.0 172.7 L201.2 173.5 L200.2 174.6 L201.7 177.3 L197.3 177.5 L198.4 180.4 L196.7 182.9 L196.4 186.2 L191.8 189.4 L190.2 188.3 L185.6 190.1 L182.1 188.6 L181.4 186.7 L179.9 188.3 L176.0 181.8 L176.4 176.2 L175.4 175.1 L173.5 175.6 L173.0 173.9 L170.6 174.8 L171.1 167.9 L172.4 164.6 L174.3 163.9 L172.4 162.2 L171.1 163.2 L171.3 160.2 L169.8 159.9 L170.2 158.6 L168.4 160.4 L165.7 159.9 L165.8 154.4 L164.7 154.1 L164.3 152.3 L162.1 152.7 L160.0 151.1 L159.6 147.7 L158.7 147.5 L160.3 145.6 L159.2 144.0 L160.6 141.7Z"/>
+    <path class="prov" data-group="chungcheong" data-code="34" data-name="충청남도" d="M109.1 150.4 L108.3 152.1 L111.1 157.5 L110.9 160.1 L112.3 161.2 L112.0 163.8 L110.0 162.3 L108.5 162.7 L108.5 161.0 L106.7 161.0 L107.2 156.6 L105.7 151.2 L108.3 149.3 L109.1 150.4Z"/>
+    <path class="prov" data-group="chungcheong" data-code="34" data-name="충청남도" d="M126.7 122.9 L131.6 124.7 L133.5 130.0 L136.0 131.1 L143.3 127.4 L148.8 126.9 L149.7 124.9 L152.3 125.0 L155.1 127.7 L158.6 129.0 L160.5 130.8 L160.4 132.5 L162.0 132.8 L161.9 134.5 L165.6 136.6 L166.6 139.4 L162.0 139.8 L162.4 141.1 L159.2 144.0 L152.6 141.1 L150.6 142.8 L152.4 144.0 L152.1 149.8 L155.0 151.7 L152.9 156.3 L154.2 157.7 L154.5 161.0 L157.3 163.3 L159.1 162.7 L158.9 167.5 L157.1 171.2 L159.6 173.0 L159.0 174.9 L160.9 175.9 L161.8 178.4 L163.6 176.1 L164.0 172.5 L164.8 175.0 L167.8 177.7 L172.8 173.9 L173.5 175.6 L175.4 175.1 L176.4 176.2 L176.0 181.8 L178.6 186.3 L177.7 186.6 L177.6 188.3 L178.7 188.8 L177.1 189.2 L177.3 190.9 L176.0 189.2 L172.9 188.2 L173.1 191.2 L171.5 192.3 L168.6 192.1 L167.4 189.0 L165.4 190.3 L163.4 187.3 L162.2 182.1 L157.4 183.3 L157.2 185.3 L154.9 184.1 L154.4 185.1 L151.2 185.0 L150.3 186.6 L146.9 184.9 L146.0 181.0 L144.9 181.7 L141.1 180.3 L137.4 181.6 L136.1 186.8 L129.7 189.2 L129.0 190.9 L125.3 190.7 L125.3 188.8 L122.6 185.7 L124.0 184.6 L122.2 184.5 L119.9 181.4 L119.1 182.2 L116.9 180.6 L116.5 182.2 L115.7 181.9 L115.6 180.2 L117.5 179.4 L118.7 172.9 L116.3 168.5 L119.3 167.1 L116.5 164.7 L114.9 164.8 L115.8 162.0 L117.8 161.0 L115.9 161.5 L115.3 160.0 L115.4 155.2 L114.2 154.6 L114.1 151.3 L108.6 148.3 L104.6 151.2 L104.1 148.7 L105.1 147.5 L102.9 143.8 L103.9 141.3 L101.4 142.1 L101.7 143.2 L99.3 145.1 L97.1 144.9 L96.6 143.2 L97.7 142.2 L99.9 143.0 L100.8 141.9 L99.5 141.9 L100.2 140.6 L97.7 139.4 L96.3 139.7 L96.8 141.3 L95.1 142.8 L95.9 140.1 L94.7 138.4 L96.5 137.2 L96.8 133.4 L98.7 135.6 L98.2 134.4 L99.4 132.8 L98.2 130.8 L99.7 129.4 L102.2 128.8 L104.6 129.7 L104.2 125.5 L105.1 124.5 L105.0 128.4 L106.7 130.4 L104.8 133.0 L106.0 134.0 L104.1 134.9 L104.3 136.6 L107.1 135.5 L106.0 133.6 L106.8 132.2 L108.6 134.6 L108.6 131.4 L112.3 129.7 L110.8 128.5 L111.6 127.2 L109.9 127.9 L106.8 125.6 L106.9 124.8 L109.9 125.0 L106.7 124.0 L108.2 122.2 L111.7 121.6 L113.5 123.0 L115.9 118.5 L123.3 122.8 L126.7 122.9Z"/>
+    <path class="prov" data-group="jeonbuk" data-code="35" data-name="전라북도" d="M143.3 181.0 L146.0 181.0 L146.9 184.9 L150.3 186.6 L151.2 185.0 L154.4 185.1 L154.9 184.1 L157.2 185.3 L157.4 183.3 L162.2 182.1 L164.2 189.4 L165.6 190.4 L167.4 189.0 L168.6 192.1 L170.4 192.4 L173.0 191.3 L172.8 188.2 L176.0 189.2 L177.3 190.9 L177.1 189.2 L178.7 188.8 L177.6 188.3 L177.9 186.4 L180.1 188.4 L181.4 186.7 L182.1 188.6 L185.6 190.1 L190.2 188.3 L191.8 189.4 L193.7 194.4 L192.1 195.8 L192.4 196.9 L190.8 197.3 L189.8 200.1 L185.8 202.0 L184.5 201.5 L183.1 204.7 L180.0 207.0 L179.9 210.7 L177.6 215.0 L178.5 216.9 L175.7 221.3 L178.1 222.5 L179.5 225.9 L178.6 227.7 L180.6 228.7 L177.1 234.1 L177.7 236.3 L176.1 237.8 L169.4 234.1 L167.2 234.6 L164.7 238.4 L163.0 237.0 L160.6 238.3 L157.7 237.7 L155.7 236.2 L154.7 237.5 L153.8 236.0 L149.3 238.6 L145.9 237.1 L147.4 235.9 L147.4 234.1 L145.0 232.1 L146.4 230.0 L145.4 227.2 L143.5 227.5 L142.0 229.9 L142.2 231.8 L140.0 232.1 L137.9 228.5 L134.7 227.5 L133.8 225.8 L133.3 227.1 L129.1 228.4 L130.0 230.6 L128.3 231.8 L128.3 234.0 L126.2 235.6 L125.2 235.1 L124.0 237.2 L120.7 236.5 L120.7 238.5 L117.7 238.0 L116.7 234.3 L115.7 235.1 L114.8 232.7 L115.6 231.1 L114.9 230.0 L112.2 229.5 L115.2 223.4 L115.9 224.3 L119.3 222.0 L121.3 222.9 L123.4 219.9 L125.7 221.7 L124.7 219.1 L116.5 219.6 L113.8 217.5 L113.7 215.6 L119.1 211.5 L115.0 203.5 L119.8 212.3 L123.1 208.0 L123.3 204.6 L127.4 204.8 L125.6 198.5 L122.2 198.7 L122.5 195.0 L121.2 194.5 L120.9 197.6 L120.9 196.3 L119.6 197.4 L119.6 195.3 L117.9 195.4 L115.9 202.1 L113.2 204.1 L112.8 202.6 L114.7 203.0 L115.5 202.0 L117.7 195.6 L116.7 192.7 L129.0 191.9 L129.7 189.2 L136.3 186.7 L137.5 181.5 L141.1 180.3 L143.3 181.0Z"/>
+    <path class="prov" data-group="jeonnam" data-code="36" data-name="전라남도" d="M102.4 287.2 L105.2 288.1 L105.8 290.0 L107.2 289.5 L109.3 292.1 L109.7 294.3 L108.2 294.3 L108.6 296.8 L106.6 300.2 L106.1 298.1 L105.8 299.8 L104.6 299.2 L105.6 301.0 L104.4 302.2 L104.6 300.4 L103.1 299.9 L103.2 301.3 L99.6 301.7 L100.3 302.5 L98.4 303.2 L97.4 302.1 L95.7 302.5 L96.4 300.8 L94.8 301.0 L93.8 297.3 L95.6 296.8 L94.9 295.7 L98.0 294.0 L99.0 292.0 L98.9 293.2 L99.8 293.3 L102.4 287.2Z"/>
+    <path class="prov" data-group="jeonnam" data-code="36" data-name="전라남도" d="M137.5 295.9 L136.4 296.0 L137.1 298.3 L135.0 296.2 L132.9 296.1 L133.0 295.1 L131.9 295.6 L132.4 289.7 L131.4 285.3 L130.6 293.0 L129.2 293.9 L130.0 294.9 L125.8 298.6 L125.1 297.9 L122.4 299.6 L121.8 305.5 L119.3 305.1 L117.2 307.1 L117.1 302.4 L114.7 303.3 L114.1 302.3 L115.3 302.2 L114.5 300.8 L115.9 300.7 L115.3 299.2 L117.0 298.8 L116.4 297.0 L115.0 298.0 L113.6 296.5 L114.8 296.4 L113.6 294.5 L114.4 292.5 L112.8 291.4 L113.9 290.8 L111.4 289.0 L109.8 290.8 L109.6 288.8 L105.8 288.4 L105.7 287.0 L102.8 285.3 L104.7 284.2 L102.9 283.4 L102.6 281.8 L104.2 275.4 L106.8 276.6 L108.2 279.8 L109.9 277.3 L108.4 276.5 L109.5 274.7 L113.3 273.7 L112.8 272.6 L109.5 274.0 L107.8 272.8 L111.2 269.7 L110.6 267.1 L109.8 267.2 L110.8 265.0 L109.1 259.0 L108.7 264.4 L105.4 263.8 L106.2 262.8 L104.8 261.3 L105.8 259.7 L106.6 261.2 L108.2 260.0 L106.8 259.4 L110.0 257.3 L109.5 255.6 L107.9 256.3 L106.1 252.9 L105.3 255.9 L104.2 254.7 L102.9 255.3 L103.6 256.6 L102.3 258.2 L101.9 257.1 L101.0 257.6 L101.3 255.4 L97.4 254.4 L97.2 252.8 L99.0 251.3 L102.8 252.6 L101.9 251.4 L102.8 249.2 L106.2 250.3 L107.5 248.1 L106.8 252.6 L107.9 252.2 L107.5 253.7 L108.7 253.6 L108.9 254.8 L110.1 253.1 L109.7 254.4 L110.4 253.8 L111.0 254.7 L110.0 256.0 L112.0 257.1 L111.6 255.9 L113.7 253.9 L112.5 253.1 L114.1 252.2 L111.7 251.7 L108.3 247.5 L109.2 244.6 L107.1 246.0 L107.3 244.4 L106.2 245.1 L104.8 243.8 L107.6 240.3 L106.7 239.9 L109.0 239.6 L110.4 233.9 L113.2 235.3 L110.9 233.0 L111.1 229.5 L114.7 229.8 L115.6 231.1 L114.8 232.7 L115.7 235.1 L116.7 234.3 L117.4 237.6 L120.7 238.5 L120.7 236.5 L124.0 237.2 L125.2 235.1 L126.2 235.6 L128.3 234.0 L128.3 231.8 L130.0 230.6 L129.1 228.4 L133.3 227.1 L133.8 225.8 L134.7 227.5 L137.9 228.5 L140.0 232.1 L142.2 231.8 L142.0 229.9 L143.5 227.5 L145.4 227.2 L146.4 230.0 L145.0 232.1 L147.4 234.1 L147.4 235.9 L145.9 237.1 L149.3 238.6 L153.8 236.0 L154.7 237.5 L155.7 236.2 L157.7 237.7 L160.6 238.3 L163.0 237.0 L164.7 238.4 L167.6 234.3 L171.0 234.5 L175.3 238.0 L177.4 241.9 L177.5 246.0 L186.7 257.6 L184.9 261.5 L185.8 263.5 L184.5 263.4 L184.9 261.5 L183.8 262.0 L181.8 264.5 L180.5 263.6 L180.4 265.5 L178.7 266.9 L177.9 265.6 L179.6 265.1 L175.4 264.5 L177.3 266.1 L176.0 267.5 L178.5 269.4 L178.5 270.7 L181.8 268.2 L186.2 268.7 L184.5 274.1 L185.1 276.7 L182.0 277.9 L180.0 275.5 L178.9 278.9 L177.9 278.1 L177.3 278.9 L178.7 280.5 L177.5 280.5 L179.0 284.3 L175.9 282.6 L175.5 284.1 L174.0 282.2 L173.9 279.8 L175.5 279.8 L173.7 278.5 L176.2 276.1 L174.3 274.1 L174.2 272.1 L172.3 271.9 L173.4 269.6 L172.5 269.5 L172.0 267.2 L170.6 267.4 L170.3 269.7 L167.7 269.4 L165.6 270.9 L163.0 269.9 L165.1 271.6 L167.0 271.5 L165.0 273.2 L165.7 274.8 L164.0 276.5 L167.1 281.1 L170.5 282.8 L168.7 283.0 L170.8 284.0 L171.5 286.6 L170.4 288.0 L168.7 286.7 L168.0 287.7 L165.3 287.1 L165.3 288.9 L167.7 289.6 L167.2 292.0 L164.2 292.7 L164.8 294.1 L162.2 293.7 L161.0 295.4 L162.1 296.7 L160.4 296.5 L160.1 295.0 L158.3 294.2 L159.1 293.1 L157.6 291.5 L155.7 290.6 L155.2 291.8 L154.2 290.8 L151.6 291.5 L149.7 289.7 L151.7 286.1 L153.0 286.5 L154.3 282.7 L156.1 282.4 L157.4 278.6 L159.0 278.1 L158.8 281.1 L160.8 281.8 L162.5 278.7 L161.5 275.8 L158.1 277.2 L156.8 275.3 L153.7 279.7 L150.4 279.3 L146.1 283.8 L141.2 284.1 L144.0 285.6 L142.4 287.9 L143.9 288.2 L141.5 293.2 L142.4 294.9 L140.5 294.1 L140.2 296.5 L137.5 295.9Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="37" data-name="경상북도" d="M276.6 130.3 L279.9 138.7 L279.8 141.5 L279.2 144.7 L277.7 145.3 L276.2 148.6 L278.5 156.4 L274.2 171.4 L274.1 177.6 L275.2 178.6 L275.5 181.8 L277.7 184.3 L274.1 187.6 L274.8 189.0 L277.3 188.9 L275.3 189.7 L276.9 189.4 L276.3 190.6 L278.4 191.5 L284.1 185.1 L285.7 189.8 L282.1 195.8 L282.9 197.7 L282.1 199.6 L283.0 199.9 L278.3 214.7 L273.0 212.8 L269.9 215.2 L267.6 214.0 L267.7 211.3 L261.5 209.7 L257.8 211.8 L258.0 215.2 L256.1 214.7 L252.8 217.5 L248.9 215.4 L246.8 215.9 L245.0 218.9 L242.7 218.9 L241.8 220.4 L237.2 219.7 L236.4 218.5 L230.7 219.1 L228.1 216.5 L227.6 210.5 L230.5 208.7 L232.2 208.7 L232.6 211.2 L236.1 209.9 L236.1 205.2 L238.0 204.1 L238.3 200.7 L240.3 200.1 L240.3 197.3 L239.1 195.7 L239.6 192.8 L236.8 189.9 L232.6 190.5 L229.0 193.6 L227.6 192.3 L227.9 195.4 L226.1 198.7 L224.3 197.8 L224.8 195.4 L223.5 194.8 L220.5 197.8 L219.6 201.0 L223.3 201.4 L225.1 203.2 L224.4 204.2 L221.7 203.9 L219.6 207.3 L222.3 209.6 L222.3 211.0 L217.9 211.1 L220.6 215.1 L219.9 216.9 L218.6 217.3 L217.9 215.1 L215.4 214.4 L213.0 215.3 L211.9 214.4 L211.2 215.5 L207.4 214.5 L207.6 213.2 L209.8 212.5 L209.7 210.1 L207.3 205.7 L205.6 205.3 L205.3 203.0 L202.4 201.8 L199.2 202.6 L197.5 200.6 L194.5 200.8 L194.2 198.2 L192.1 197.8 L192.1 195.8 L193.7 194.4 L191.8 189.4 L196.4 186.2 L196.7 182.9 L198.4 180.4 L197.3 177.5 L201.7 177.3 L200.2 174.6 L201.2 173.5 L200.0 172.7 L196.4 173.8 L193.3 170.5 L192.1 172.3 L190.4 172.2 L189.8 169.9 L192.6 166.5 L191.0 164.2 L192.1 162.3 L191.7 157.8 L193.4 156.5 L190.9 152.3 L187.3 150.5 L190.8 149.2 L190.1 147.8 L191.9 146.3 L194.4 150.0 L194.7 145.5 L191.7 144.5 L194.6 144.0 L196.4 140.8 L197.8 142.2 L199.4 141.3 L202.4 142.8 L200.3 140.1 L201.8 135.4 L203.7 136.8 L206.3 134.3 L210.4 135.7 L210.2 133.4 L211.6 133.5 L211.8 131.7 L216.0 135.4 L218.6 136.4 L221.7 135.8 L223.2 133.3 L221.9 131.4 L222.8 127.9 L229.1 123.1 L229.8 120.7 L232.0 119.4 L233.4 120.2 L234.5 118.5 L240.0 121.1 L241.5 116.7 L244.2 117.6 L245.1 119.5 L247.9 119.9 L249.3 116.7 L256.7 118.5 L258.9 116.1 L262.7 118.3 L263.8 120.1 L266.7 120.3 L266.0 117.9 L268.5 115.0 L273.6 113.0 L274.4 116.2 L277.2 119.0 L276.1 121.1 L276.6 130.3Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="37" data-name="경상북도" d="M358.7 86.1 L359.2 89.9 L356.7 92.1 L353.1 90.7 L352.2 87.4 L358.7 86.1Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="38" data-name="경상남도" d="M193.3 268.4 L196.0 272.2 L198.0 270.4 L202.2 271.3 L201.7 276.3 L200.4 277.7 L201.9 278.7 L199.6 279.2 L199.4 277.7 L196.2 278.7 L195.7 274.1 L193.2 274.9 L193.4 277.5 L190.7 277.5 L189.5 275.5 L190.7 274.2 L188.0 268.9 L189.0 265.6 L191.0 265.7 L190.5 263.9 L192.6 262.6 L194.7 264.1 L193.3 268.4Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="38" data-name="경상남도" d="M235.6 273.5 L233.6 275.0 L235.7 277.4 L233.1 276.8 L233.7 278.8 L230.3 279.2 L232.0 277.2 L230.2 276.7 L231.4 274.1 L229.1 274.8 L229.8 273.5 L228.4 274.2 L228.2 273.4 L230.7 272.7 L230.9 269.4 L227.4 270.4 L226.6 272.0 L224.5 267.7 L227.6 264.2 L229.8 265.9 L230.3 264.6 L231.4 265.6 L231.5 264.8 L232.9 266.3 L230.9 262.2 L231.9 261.0 L231.8 261.8 L234.3 261.9 L234.8 259.1 L236.0 259.7 L235.9 256.2 L238.2 257.7 L236.7 259.3 L238.5 262.6 L236.8 267.2 L237.6 267.9 L238.1 266.1 L239.9 266.2 L238.4 268.1 L239.0 269.6 L237.2 269.9 L238.2 269.9 L239.2 273.4 L237.6 272.9 L237.6 271.7 L236.5 272.8 L235.6 271.6 L235.6 273.5Z"/>
+    <path class="prov" data-group="gyeongsang" data-code="38" data-name="경상남도" d="M223.9 252.9 L224.9 253.6 L218.6 255.8 L219.6 256.5 L218.8 257.8 L219.9 257.8 L219.7 256.5 L222.6 255.9 L224.3 253.8 L225.1 255.4 L223.8 255.8 L226.1 257.5 L224.2 259.8 L221.0 259.4 L223.0 260.5 L221.7 267.6 L223.1 266.5 L222.8 264.9 L224.7 266.4 L222.5 270.0 L220.1 270.6 L218.9 269.2 L221.6 268.1 L219.8 267.9 L219.2 266.4 L219.1 267.8 L217.8 266.6 L217.7 267.6 L216.6 267.4 L214.9 265.8 L218.0 265.2 L216.2 261.5 L215.1 264.9 L213.6 265.8 L213.3 263.1 L212.1 262.8 L209.4 263.2 L209.7 266.2 L207.1 265.1 L205.9 266.6 L204.2 265.7 L205.2 264.2 L201.6 263.8 L200.2 261.8 L201.4 260.5 L200.5 257.4 L201.5 253.4 L200.4 253.7 L199.6 257.0 L199.1 255.6 L197.2 256.7 L198.3 256.4 L199.6 258.3 L199.0 260.2 L198.4 259.2 L197.6 260.6 L196.6 259.3 L195.3 260.4 L194.3 258.0 L192.9 261.9 L190.2 262.6 L189.8 261.5 L187.5 264.2 L185.3 261.2 L186.8 258.2 L185.8 255.5 L177.8 246.4 L177.4 241.9 L175.2 238.3 L177.7 236.3 L177.1 234.1 L180.6 228.7 L178.6 227.7 L179.5 225.9 L178.1 222.5 L175.7 221.3 L178.5 216.9 L177.6 215.0 L179.9 210.7 L180.2 206.7 L183.1 204.8 L184.5 201.5 L185.8 202.0 L189.8 200.1 L190.8 197.3 L192.1 197.1 L192.7 198.7 L194.2 198.2 L194.5 200.8 L197.5 200.6 L199.2 202.6 L202.4 201.8 L205.1 202.9 L205.6 205.3 L207.3 205.7 L209.4 208.9 L209.8 212.5 L207.6 213.2 L207.4 214.4 L211.2 215.5 L211.9 214.4 L213.0 215.3 L214.9 214.3 L217.8 215.0 L219.3 217.7 L223.1 215.5 L226.4 215.5 L226.5 213.2 L227.6 212.5 L228.1 216.5 L231.7 219.5 L234.7 218.3 L241.8 220.4 L242.7 218.9 L245.0 218.9 L246.8 215.9 L248.9 215.4 L252.6 217.6 L254.6 217.1 L254.6 219.3 L252.0 220.9 L253.3 223.0 L256.6 222.8 L256.5 224.0 L259.4 225.2 L261.3 228.5 L262.8 229.6 L264.4 229.1 L265.6 231.0 L263.4 235.0 L260.1 233.9 L261.0 235.1 L259.6 238.1 L254.3 240.3 L253.2 243.0 L246.9 244.7 L246.8 248.6 L246.3 247.6 L242.3 248.2 L244.9 251.3 L243.2 253.7 L241.7 253.7 L242.7 252.3 L241.9 251.2 L240.5 251.8 L241.7 252.3 L240.6 254.9 L239.5 252.2 L236.8 252.3 L236.6 248.9 L235.2 250.9 L234.1 248.7 L233.0 248.9 L233.1 249.9 L231.9 249.6 L231.0 245.4 L233.3 244.0 L230.8 244.6 L229.6 246.3 L231.4 249.3 L230.0 249.9 L231.6 250.0 L230.8 250.8 L233.1 253.3 L231.7 253.9 L233.5 254.3 L230.1 255.3 L231.4 254.2 L229.5 254.4 L230.6 252.8 L228.6 252.6 L228.1 250.8 L227.0 252.3 L223.4 251.9 L223.9 252.9Z"/>
+    <path class="prov" data-group="jeju" data-code="39" data-name="제주특별자치도" d="M138.1 359.9 L138.1 362.2 L139.3 364.0 L140.0 362.4 L140.5 363.7 L139.3 364.4 L140.0 365.8 L138.9 365.5 L138.4 368.3 L136.5 369.7 L134.5 374.0 L131.3 374.1 L129.4 376.1 L124.7 376.3 L121.5 379.0 L117.2 378.6 L114.7 379.8 L113.7 378.6 L108.7 379.4 L106.5 378.6 L104.9 379.8 L104.7 381.6 L103.5 381.8 L97.4 375.5 L97.8 371.5 L105.7 363.0 L115.7 359.5 L123.4 358.5 L124.0 357.2 L125.2 358.0 L130.6 356.5 L134.0 356.9 L134.8 358.7 L138.1 359.9Z"/>
+  </g>
+  <g id="prov-labels" aria-hidden="true">
+    <text class="prov-label" data-for="capital" x="157.3" y="98.4">서울·경기</text>
+    <text class="prov-label" data-for="chungcheong" x="173.8" y="157.6">충청</text>
+    <text class="prov-label" data-for="gyeongsang" x="228.8" y="198.4">경상</text>
+    <text class="prov-label" data-for="jeonnam" x="151.8" y="264.3">전남·광주</text>
+    <text class="prov-label" data-for="jeju" x="118.8" y="374.5">제주</text>
+    <text class="prov-label small" x="356.4" y="83.7">울릉도</text>
+  </g>
+</svg>
+            <div class="dot-layer" id="dot-layer" aria-hidden="true"></div>
+            <div class="pin-layer" id="pin-layer"></div>
+          </div>
+          <button class="overseas-chip" id="btn-overseas" type="button" aria-pressed="false" aria-label="해외 튀르키예 여행 코스 보기">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>
+            <span>해외 · 튀르키예</span><small>코스 보기</small>
+          </button>
+          <div class="compass" aria-hidden="true">
+            <svg viewBox="0 0 100 114" fill="none">
+              <text x="50" y="13" text-anchor="middle" font-size="13" font-weight="800" fill="#0E7C7B">N</text>
+              <circle cx="50" cy="64" r="42" stroke="#D8D2C3" stroke-width="1.4" stroke-dasharray="2 4"/>
+              <circle cx="50" cy="64" r="33" stroke="#E4DECD" stroke-width="1.4"/>
+              <path d="M50 22v8M50 98v8M8 64h8M84 64h8M20 34l6 6M80 34l-6 6M20 94l6-6M80 94l-6-6" stroke="#D3CCBB" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M50 36 56.5 57.5 50 64 43.5 57.5Z" fill="#EF6A4C"/>
+              <path d="M50 92 43.5 70.5 50 64 56.5 70.5Z" fill="#13314A"/>
+              <path d="M78 64 56.5 70.5 50 64 56.5 57.5Z" fill="#E9E3D4"/>
+              <path d="M22 64 43.5 57.5 50 64 43.5 70.5Z" fill="#E9E3D4"/>
+              <circle cx="50" cy="64" r="3.2" fill="#fff" stroke="#13314A" stroke-width="1.4"/>
+            </svg>
+          </div>
+        </div>
+        <div class="map-foot">
+          <div class="seg" id="seg-group" role="group" aria-label="권역 바로 선택"></div>
+          <p class="map-hint">회색 지역은 준비 중이에요</p>
+        </div>
+      </div>
+
+      <aside class="region-panel" id="region-panel" aria-live="polite" aria-atomic="true">
+        <noscript><p style="margin:0;padding:20px">이 페이지는 자바스크립트를 켜야 지도와 지역 카드가 보입니다.</p></noscript>
+      </aside>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-in">
+    <p class="foot-brand">박목수의 세상구경 지도 <span style="color:var(--gold)">·</span> 전국 여행·숙소 핫이슈</p>
+    <p class="foot-disc">이 페이지에는 제휴 마케팅 링크가 포함되어 있으며, 이에 따른 일정액의 수수료를 제공받을 수 있습니다.</p>
+    <p class="foot-meta">사진 ⓒ 박목수 · 밴드 ‘야생화 풍경여행’ / 각 명소 카드는 「박목수의 세상구경」(mjb-travel.blogspot.com)에 실제 게시된 글로 연결됩니다.<br>숙소·패키지는 세시간전 제휴 링크로 연결되며, 실시간 할인가·객실 요금은 이 페이지에 표시하지 않고 링크를 누른 곳에서 확인합니다. / 지도 경계: 통계청 2018 시·도 기준</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* ════════════════════════════════════════════════════════════════════
+   1) 데이터 — 새 글 / 새 지역은 여기에 한 줄만 추가하면 자동 반영됩니다.
+   ════════════════════════════════════════════════════════════════════ */
+const BLOG = 'https://mjb-travel.blogspot.com';
+
+const AFFILIATE = {
+  domestic:      'https://3ha.in/r/1135830',  // 국내 숙소 — 세시간전 · 아고다 (04~09호 사용)
+  agodaIstanbul: 'https://3ha.in/r/1130440',  // 아고다 이스탄불 호텔 검색 (00·03호 사용)
+  hanaTour:      'https://3ha.in/r/1130319'   // 하나투어 튀르키예 패키지 (00·02호 사용)
+};
+
+/* ① 지금 뜨는 핫이슈 — 실제 게시된 글 9편 */
+const HOT_ISSUES = [
+  { title:'겨울 눈꽃산행 BEST 10',        sub:'케이블카부터 본격 설산까지, 쉬운 순 10곳', badge:'겨울 산행', tone:'#3D7BD9',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAHk_gtEVYGDs2_53pVB2awvZwkW7JS2-Maxrcqw8rX9CcphzES0QfUwfL6Fc6xmiuDXs90anIzFAQmq6Y49fHid6PHGVoqrUM4vOhIkXJB_uZkM08JrAEO1b4ap1dd0nJwdze0Luu2zfijPlF-A79qGyBJqc0WlAx65C27OARy3PM0M8G-KFHcmCe9CZJ/w960/%EC%84%A4%EC%95%85%EC%9A%B8%EC%82%B0%EB%B0%94%EC%9C%84-02.jpg', alt:'눈이 덮인 설악산 능선과 울산바위', url: BLOG + '/2026/12/best-10.html' },
+  { title:'속초 청초호 일출',              sub:'호수 너머 동해 일출과 붉은 설악대교', badge:'일출', tone:'#EF6A4C',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0Ok2G7DaFI4Vzp6yxJ-mrnd5S5cZJTiB4Y680epCK36c9lE5btfbhzNWUAQNEZ08AaqGXuYGyF-oQd_RwjS_tKu4pWvd4kTxrQHzbSlGUlczoao2_4jQB2vAj3SNpCvQ1gtMm4ml4c6lT7qTkZpz7t7bNYldgI0H74GPJAUvNPQoIVhT2h7mwZibIOIL2/w960/01_%EC%B2%AD%EC%B4%88%ED%98%B8_%EC%9D%BC%EC%B6%9C_%EB%B6%89%EC%9D%80%ED%95%B4%EC%99%80_%EC%84%A4%EC%95%85%EB%8C%80%EA%B5%90.jpg', alt:'속초 청초호에서 떠오르는 붉은 해와 설악대교', url: BLOG + '/2026/12/blog-post_21.html' },
+  { title:'덕유산 상고대(눈꽃)',           sub:'설천봉 상제루 · 향적봉 상고대 터널 600m', badge:'상고대', tone:'#17A398',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEii4VSutxrNImo4Z197zTrIRh68_WEi4r-yZUvfdlCwoiqaG5tS6xmMaPopbJiEq20iEtt8YJggqQZ-LqIa-6g0ML9CHJElsNtRzxLMsEUQtBRcmMSMhpE2nQBjX2U9am2X3BU50IRAst1qj-Fb6kI-Cm-eIFBvrzJPy2sBStzcHTu8Y8GmRk7HqWuq-a53/w960/03_%EB%8D%95%EC%9C%A0%EC%82%B0_%ED%96%A5%EC%A0%81%EB%B4%89_%EB%8A%A5%EC%84%A0_%EC%84%A4%EA%B2%BD.jpg', alt:'눈꽃으로 덮인 덕유산 향적봉 능선', url: BLOG + '/2026/12/blog-post_22.html' },
+  { title:'설악산 눈꽃',                  sub:'울산바위 · 설악동 신흥사 설경 17장', badge:'눈꽃', tone:'#2F5E8C',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgetFcl-oCuLo-S695JoSTEQjz2pIvDbjOf_wwbv6UavmBx_IJFSqCjHWqgdw-1rLVQ3lLbURK-fqXiTTPFp6_z9tQtyThqpdss_fHItOr0yvUKhC1GU_gD701IU0sw1aA-U-eSGlmLFoYfSkzEmGxRe7vT1B7H-SkQN5zJONfnvrrCj2GgWT5Y_B1TnLE1/w960/%EC%84%A4%EC%95%85%EC%9A%B8%EC%82%B0%EB%B0%94%EC%9C%84-01.jpg', alt:'눈이 덮인 설악산 울산바위 능선', url: BLOG + '/2026/12/blog-post_399.html' },
+  { title:'대관령 양때목장 & 능경봉 눈꽃산행', sub:'해발 920m 양떼목장과 상고대 터널', badge:'대관령', tone:'#6E86E0',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgW80z1ZNQWFdnzL_ZxI9q0bNZoVk7mb8hKZ-RDCUbKEM992Mcsiu8te4jZekXYbdWs8_hAxy-7xfcmFnAfJ1sW0ScQ5bHsQeOKeLf_3IjSc3h27LZdOpz8AbB9n51fzf4aOQiMpj3DNvjJ91cDMs6lq45jRGP6GUCFl9gIovmWHq9WHpqGvHJTHkhQmHnO/w960/%EB%8A%A5%EA%B2%BD%EB%B4%89%EB%93%B1%EC%82%B0%EB%A1%9C-03.jpg', alt:'상고대에 덮인 능경봉 등산로의 가문비나무 숲', url: BLOG + '/2026/12/blog-post_56.html' },
+  { title:'12월 국내여행 BEST 10',         sub:'눈꽃 · 빛축제 · 겨울 바다, 지금 떠나기 좋은 10곳', badge:'12월 추천', tone:'#E0A536',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0-gmjderSB_VRikATURi2VrLt4FALQ4OdBdf2jix1w8-sASOcUpGAXfnx1AMtSiXfI9LWKlvdiCamz9hQ8uoikyo40GKUqNa2ZTXWEs_qpYZBPvBBUsltkUb-RqJeYdWE2VQDnKsCSTfzjN3743baLllABcXrfv9hpnd5-XfXuDFgi7GeKP-gq4smrB9w/w960/01b_%EC%86%8D%EC%B4%88_%EC%84%A4%EC%95%85%EC%82%B0.jpg', alt:'속초 바다와 눈 덮인 설악산 전경', url: BLOG + '/2026/12/12-best-10.html' },
+  { title:'튀르키예 여행 코스 총정리',       sub:'이스탄불 → 카파도키아 → 안탈리아 → 파묵칼레 2주', badge:'해외 · 튀르키예', tone:'#E0653F',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzyO4mL_4tdJb88wfa5NDAAESRfxAG4Zigciynfb-xciIYmv-tHo1fkCGoxs6rkMOWSa4zsqZQSPnjw4ec9whroRLPBNjX1mlo9xr05GSsYomsQ_ttNi_dO0bswqXpxtSUQILptLKvAG9V8KZXck7qkB5jZypdgbhyL2sCRnh0W9GLh5SuwugdxNq7vxu4/w960/TB-11.jpg', alt:'카파도키아 계곡 위로 떠오르는 열기구들', url: BLOG + '/2026/12/blog-post.html' },
+  { title:'자유여행과 패키지 여행사 고르기',  sub:'패키지가 나은 경우와 여행사 고르는 기준', badge:'여행 팁', tone:'#0E7C7B',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk1f2yDGN1BgWjZAhZ9OIJzz9Vbis3Bf6ZLonHrNm1ip-xg0uBmRgmEZgPgAvjjmYQqbhxDBhtcwYVDA9XGp1Dn01BuwO1WeF7cVx8RRos39aYf3RosT7eKC-tNcXNuuzt3niogzjPoI-aOZdxUnsdWIqIOLOK0EO-BuIUl_utg0DVsszF0ScYFsf5CzaT/w960/31-3.jpg', alt:'튀르키예 유적지의 고대 건축', url: BLOG + '/2026/12/blog-post_20.html' },
+  { title:'자유여행 참 쉬워요',            sub:'이동수단 · 숙식 · 의사소통, 세 가지만 되면', badge:'여행 팁', tone:'#0E7C7B',
+    img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZFbDLlMa0KANuW2P9RxKqP3y0rimFnGjLwGKAft0f9gCBVL9ELeeKB4mUEa0RsAwG0SRnfIGFo1Qx6Av3NB_ZgokVkx9U80NH0UAJdmNkX7SFIMuUDvw20husUhil4dChGUvmsk_87ZrsUGFmTU54VoerpxXMjMZDfHrKgVkDhURouPTnUNdXmwxnQVQ6/w960/TB-1_1.jpg', alt:'해 질 무렵 카파도키아 하늘을 나는 열기구', url: BLOG + '/2026/12/blog-post_542.html' }
+];
+
+/* ② 지역 — key 가 지도 시·도 그룹(data-group)과 같으면 지도가 저절로 켜집니다.
+   pin 좌표는 지도 viewBox(365×388) 기준. mapDots 는 그 지역을 골랐을 때만 보이는 명소 점. */
+const REGIONS = {
+  gangwon: {
+    name:'강원', area:'속초 · 대관령 · 설악산',
+    desc:'겨울 바다 일출부터 하늘을 채운 상고대까지 — 「박목수의 세상구경」에 실린 강원 여행 글을 모았습니다.',
+    pin:{ x:215.0, y:64.5, chip:'left' },
+    mapDots:[
+      { x:227.5, y:44.1, label:'속초·설악산' },
+      { x:238.2, y:76.7, label:'대관령' }
+    ],
+    spots:[
+      { title:'속초 청초호 일출', sub:'호수 너머 동해 일출 · 붉은 설악대교', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg0Ok2G7DaFI4Vzp6yxJ-mrnd5S5cZJTiB4Y680epCK36c9lE5btfbhzNWUAQNEZ08AaqGXuYGyF-oQd_RwjS_tKu4pWvd4kTxrQHzbSlGUlczoao2_4jQB2vAj3SNpCvQ1gtMm4ml4c6lT7qTkZpz7t7bNYldgI0H74GPJAUvNPQoIVhT2h7mwZibIOIL2/w960/01_%EC%B2%AD%EC%B4%88%ED%98%B8_%EC%9D%BC%EC%B6%9C_%EB%B6%89%EC%9D%80%ED%95%B4%EC%99%80_%EC%84%A4%EC%95%85%EB%8C%80%EA%B5%90.jpg',
+        alt:'속초 청초호에서 떠오르는 붉은 해와 설악대교', url: BLOG + '/2026/12/blog-post_21.html' },
+      { title:'대관령 양떼목장 & 능경봉', sub:'해발 920m 양떼목장 · 상고대 터널 능경봉', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgW80z1ZNQWFdnzL_ZxI9q0bNZoVk7mb8hKZ-RDCUbKEM992Mcsiu8te4jZekXYbdWs8_hAxy-7xfcmFnAfJ1sW0ScQ5bHsQeOKeLf_3IjSc3h27LZdOpz8AbB9n51fzf4aOQiMpj3DNvjJ91cDMs6lq45jRGP6GUCFl9gIovmWHq9WHpqGvHJTHkhQmHnO/w960/%EB%8A%A5%EA%B2%BD%EB%B4%89%EB%93%B1%EC%82%B0%EB%A1%9C-03.jpg',
+        alt:'상고대에 덮인 능경봉 등산로의 가문비나무 숲', url: BLOG + '/2026/12/blog-post_56.html' },
+      { title:'설악산 눈꽃', sub:'울산바위 설경 · 설악동 신흥사 눈 풍경', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgetFcl-oCuLo-S695JoSTEQjz2pIvDbjOf_wwbv6UavmBx_IJFSqCjHWqgdw-1rLVQ3lLbURK-fqXiTTPFp6_z9tQtyThqpdss_fHItOr0yvUKhC1GU_gD701IU0sw1aA-U-eSGlmLFoYfSkzEmGxRe7vT1B7H-SkQN5zJONfnvrrCj2GgWT5Y_B1TnLE1/w960/%EC%84%A4%EC%95%85%EC%9A%B8%EC%82%B0%EB%B0%94%EC%9C%84-01.jpg',
+        alt:'눈이 덮인 설악산 울산바위 능선', url: BLOG + '/2026/12/blog-post_399.html' }
+    ],
+    guides:[
+      { label:'겨울 눈꽃산행 BEST 10', url: BLOG + '/2026/12/best-10.html' },
+      { label:'12월 국내여행 BEST 10', url: BLOG + '/2026/12/12-best-10.html' }
+    ],
+    stayTitle:'강원 숙소 특가 확인',
+    stayNote:'버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.',
+    stays:[ { label:'세시간전 · 아고다 특가 보기', url: AFFILIATE.domestic, style:'primary' } ]
+  },
+  jeonbuk: {
+    name:'전북 · 무주', area:'무주 덕유산',
+    desc:'관광곤돌라로 오르는 설천봉과 상고대 터널 600m, 향적봉 능선의 겨울 설경을 담은 덕유산 상세 글입니다.',
+    pin:{ x:168.3, y:204.6, chip:'left' },
+    mapDots:[ { x:184.8, y:200.5, label:'덕유산', pos:'below' } ],
+    spots:[
+      { title:'무주 덕유산 상고대(눈꽃)', sub:'설천봉 상제루 · 향적봉 상고대 터널 600m', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuW5251ToukqcH_Cc3uXd4XZxtp99Rd-iFkvS7FZNRZvoBb7_F5LKVXnL0BjpTBGETBi1Q2aNO0nEMADIF3dQkBNymSEsSl5J9pEcHC_wXZAcE_UFeQ-tIiOO9bHGQOATUJgNgZL2xqyRL9zpH6Fwe-VzEorkHnPOMZH3MaJTMQF4tu4wV-laDVaVx6Lhx/w960/01_%EB%8D%95%EC%9C%A0%EC%82%B0_%EC%84%A4%EC%B2%9C%EB%B4%89_%EC%83%81%EC%A0%9C%EB%A3%A8.jpg',
+        alt:'상고대에 둘러싸인 덕유산 설천봉 복원 상제루', url: BLOG + '/2026/12/blog-post_22.html' }
+    ],
+    guides:[
+      { label:'겨울 눈꽃산행 BEST 10', url: BLOG + '/2026/12/best-10.html' },
+      { label:'12월 국내여행 BEST 10', url: BLOG + '/2026/12/12-best-10.html' }
+    ],
+    stayTitle:'전북 · 무주 숙소 특가 확인',
+    stayNote:'버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.',
+    stays:[ { label:'세시간전 · 아고다 특가 보기', url: AFFILIATE.domestic, style:'primary' } ]
+  },
+  overseas: {
+    name:'해외 · 튀르키예', area:'이스탄불 · 카파도키아 · 안탈리아 · 파묵칼레',
+    desc:'아나톨리아반도 약 2주 동선과, 자유여행·패키지 여행사 고르는 기준을 담은 글 3편입니다.',
+    pin:null, mapDots:[],
+    spots:[
+      { title:'튀르키예 여행 코스 총정리', sub:'이스탄불 → 아마시아 → 카파도키아 → 안탈리아 → 파묵칼레', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhzyO4mL_4tdJb88wfa5NDAAESRfxAG4Zigciynfb-xciIYmv-tHo1fkCGoxs6rkMOWSa4zsqZQSPnjw4ec9whroRLPBNjX1mlo9xr05GSsYomsQ_ttNi_dO0bswqXpxtSUQILptLKvAG9V8KZXck7qkB5jZypdgbhyL2sCRnh0W9GLh5SuwugdxNq7vxu4/w960/TB-11.jpg',
+        alt:'카파도키아 계곡 위로 떠오르는 열기구들', url: BLOG + '/2026/12/blog-post.html' },
+      { title:'자유여행과 패키지 여행사 고르기', sub:'패키지가 나은 경우와 여행사 고르는 기준', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhk1f2yDGN1BgWjZAhZ9OIJzz9Vbis3Bf6ZLonHrNm1ip-xg0uBmRgmEZgPgAvjjmYQqbhxDBhtcwYVDA9XGp1Dn01BuwO1WeF7cVx8RRos39aYf3RosT7eKC-tNcXNuuzt3niogzjPoI-aOZdxUnsdWIqIOLOK0EO-BuIUl_utg0DVsszF0ScYFsf5CzaT/w960/31-3.jpg',
+        alt:'튀르키예 유적지의 고대 건축', url: BLOG + '/2026/12/blog-post_20.html' },
+      { title:'자유여행 참 쉬워요', sub:'이동수단 · 숙식 · 의사소통, 세 가지만 되면', img:'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgZFbDLlMa0KANuW2P9RxKqP3y0rimFnGjLwGKAft0f9gCBVL9ELeeKB4mUEa0RsAwG0SRnfIGFo1Qx6Av3NB_ZgokVkx9U80NH0UAJdmNkX7SFIMuUDvw20husUhil4dChGUvmsk_87ZrsUGFmTU54VoerpxXMjMZDfHrKgVkDhURouPTnUNdXmwxnQVQ6/w960/TB-1_1.jpg',
+        alt:'해 질 무렵 카파도키아 하늘을 나는 열기구', url: BLOG + '/2026/12/blog-post_542.html' }
+    ],
+    guides:[],
+    stayTitle:'튀르키예 숙소 · 패키지 확인',
+    stayNote:'버튼을 누르면 세시간전에서 오늘의 이스탄불 호텔과 튀르키예 패키지 가격을 확인할 수 있습니다.',
+    stays:[
+      { label:'세시간전 · 아고다 이스탄불 호텔 보기', url: AFFILIATE.agodaIstanbul, style:'primary' },
+      { label:'세시간전 · 하나투어 튀르키예 패키지 보기', url: AFFILIATE.hanaTour, style:'secondary' }
+    ]
+  }
+};
+const REGION_ORDER = ['gangwon', 'jeonbuk', 'overseas'];
+
+/* 아직 준비 중인 권역 — 지도 회색 지역을 누르면 안내 (REGIONS 에 추가되면 자동으로 활성) */
+const PENDING = { capital:'서울·경기', chungcheong:'충청', gyeongsang:'경상', jeonnam:'전남·광주', jeju:'제주' };
+
+/* ════════════════════════════════════════════════════════════════════
+   2) 아이콘 · 유틸
+   ════════════════════════════════════════════════════════════════════ */
+const ICON = {
+  bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7"/><path d="M3 14h18v4"/><path d="M21 14v-3a2 2 0 0 0-2-2h-8v5"/><circle cx="7" cy="11.2" r="1.6"/></svg>',
+  flight: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg>',
+  arrow: '<span aria-hidden="true">↗</span>'
+};
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+const $ = id => document.getElementById(id);
+const track = $('hot-track'), prevBtn = $('hot-prev'), nextBtn = $('hot-next');
+const fadeL = $('hot-fade-l'), fadeR = $('hot-fade-r');
+const svg = $('kr-map'), pinLayer = $('pin-layer'), dotLayer = $('dot-layer');
+const panel = $('region-panel'), toast = $('toast');
+const overseasBtn = $('btn-overseas'), segGroup = $('seg-group');
+const provs = Array.from(svg.querySelectorAll('.prov'));
+const vb = svg.viewBox.baseVal;          // viewBox 크기 (365 × 388)
+let current = null;
+
+/* ════════════════════════════════════════════════════════════════════
+   3) ① 핫이슈 가로 스크롤
+   ════════════════════════════════════════════════════════════════════ */
+function renderHot(){
+  track.innerHTML = HOT_ISSUES.map(h => `
+    <a class="hot-card" href="${h.url}" target="_blank" rel="noopener" aria-label="${esc(h.title)} — 새 창에서 블로그 글 열기">
+      <img src="${h.img}" alt="${esc(h.alt || '')}" decoding="async" draggable="false">
+      <span class="hot-badge"><i style="background:${h.tone}"></i>${esc(h.badge)}</span>
+      <span class="hot-arrow" aria-hidden="true">↗</span>
+      <span class="hot-body"><h3>${esc(h.title)}</h3><p>${esc(h.sub || '')}</p></span>
+    </a>`).join('');
+}
+function hotStep(){
+  const card = track.querySelector('.hot-card');
+  if(!card) return 300;
+  const gap = parseFloat(getComputedStyle(track).columnGap || getComputedStyle(track).gap) || 12;
+  return card.getBoundingClientRect().width + gap;
+}
+function updateHotNav(){
+  const max = track.scrollWidth - track.clientWidth;
+  const x = track.scrollLeft;
+  prevBtn.disabled = x <= 2;
+  nextBtn.disabled = x >= max - 2;
+  fadeL.classList.toggle('show', x > 4);
+  fadeR.classList.toggle('show', max > 4 && x < max - 4);
+}
+function bindHot(){
+  prevBtn.addEventListener('click', () => track.scrollBy({ left: -hotStep() * 2, behavior: 'smooth' }));
+  nextBtn.addEventListener('click', () => track.scrollBy({ left:  hotStep() * 2, behavior: 'smooth' }));
+  track.addEventListener('scroll', updateHotNav, { passive: true });
+  window.addEventListener('resize', updateHotNav);
+  track.addEventListener('keydown', e => {
+    if(e.key === 'ArrowRight'){ e.preventDefault(); track.scrollBy({ left: hotStep(), behavior:'smooth' }); }
+    if(e.key === 'ArrowLeft'){  e.preventDefault(); track.scrollBy({ left: -hotStep(), behavior:'smooth' }); }
+  });
+  /* 마우스로 잡아 끌어서도 넘길 수 있게 */
+  let drag = null, moved = false, justDragged = false;
+  track.addEventListener('pointerdown', e => {
+    if(e.pointerType !== 'mouse' || e.button !== 0) return;
+    drag = { x: e.clientX, left: track.scrollLeft }; moved = false;
+  });
+  window.addEventListener('pointermove', e => {
+    if(!drag) return;
+    const dx = e.clientX - drag.x;
+    if(!moved && Math.abs(dx) > 5){ moved = true; track.classList.add('dragging'); }
+    if(moved) track.scrollLeft = drag.left - dx;
+  });
+  window.addEventListener('pointerup', () => {
+    if(!drag) return;
+    if(moved){ justDragged = true; setTimeout(() => { justDragged = false; }, 60); }
+    track.classList.remove('dragging'); drag = null;
+  });
+  track.addEventListener('click', e => {
+    if(justDragged){ e.preventDefault(); e.stopPropagation(); }
+  }, true);
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   4) ② 지도 핀 · ③ 지역 패널
+   ════════════════════════════════════════════════════════════════════ */
+function renderPins(){
+  pinLayer.innerHTML = REGION_ORDER.filter(k => REGIONS[k].pin).map(k => {
+    const r = REGIONS[k], p = r.pin;
+    return `<button class="pin" type="button" data-region="${k}" data-chip="${p.chip || 'left'}"
+      style="left:${(p.x / vb.width * 100).toFixed(3)}%;top:${(p.y / vb.height * 100).toFixed(3)}%"
+      aria-pressed="false" aria-label="${esc(r.name)} 지역 명소 보기">
+      <span class="pin-pulse"></span><span class="pin-dot"></span><span class="pin-chip">${esc(r.name)}</span>
+    </button>`;
+  }).join('');
+}
+function renderSeg(){
+  segGroup.innerHTML = REGION_ORDER.map(k => {
+    const r = REGIONS[k];
+    return `<button class="seg-btn" type="button" data-region="${k}" aria-pressed="false">${k === 'overseas' ? ICON.flight : ''}${esc(r.name)}</button>`;
+  }).join('');
+}
+function renderDots(key){
+  const r = REGIONS[key];
+  const dots = (r && r.mapDots) || [];
+  dotLayer.innerHTML = dots.map(d => `<span class="spot-dot ${d.pos === 'below' ? 'below' : ''}"
+    style="left:${(d.x / vb.width * 100).toFixed(3)}%;top:${(d.y / vb.height * 100).toFixed(3)}%"><span>${esc(d.label)}</span></span>`).join('');
+}
+function renderPanel(key){
+  const r = REGIONS[key];
+  const spots = r.spots.map(s => `
+    <li><a class="spot" href="${s.url}" target="_blank" rel="noopener">
+      <span class="spot-thumb"><img src="${s.img}" alt="${esc(s.alt || '')}" decoding="async"></span>
+      <span class="spot-txt"><strong>${esc(s.title)}</strong><em>${esc(s.sub)}</em></span>
+      <span class="spot-go">↗</span>
+    </a></li>`).join('');
+  const guides = (r.guides && r.guides.length) ? `
+    <div class="guide-row"><span class="guide-label">함께 보기</span>${r.guides.map(g =>
+      `<a class="guide-link" href="${g.url}" target="_blank" rel="noopener">${esc(g.label)} ${ICON.arrow}</a>`).join('')}</div>` : '';
+  const stays = r.stays.map(st => `
+    <a class="stay-btn ${st.style || 'secondary'}" href="${st.url}" target="_blank" rel="sponsored noopener">${esc(st.label)} ${ICON.arrow}</a>`).join('');
+  panel.innerHTML = `<div class="rp-inner">
+      <div class="rp-kicker"><span class="badge-live"><i></i>지금 여행 가능</span><span>글 ${r.spots.length}편${r.guides && r.guides.length ? ` · 가이드 ${r.guides.length}편` : ''}</span></div>
+      <h2 class="rp-title" id="panel-title">${esc(r.name)}<small>${esc(r.area)}</small></h2>
+      <p class="rp-desc">${esc(r.desc)}</p>
+      <div class="rp-body">
+        <h3 class="rp-sub">인기 명소 <small>누르면 블로그 원문으로 이동 ↗</small></h3>
+        <ul class="spot-list">${spots}</ul>
+        ${guides}
+        <div class="stay-box">
+          <div class="stay-top">
+            <span class="stay-ico">${ICON.bed}</span>
+            <div class="stay-txt"><strong>${esc(r.stayTitle)}</strong><span>실시간 할인가는 표시하지 않습니다 (링크에서 확인)</span></div>
+          </div>
+          <div class="stay-btns">${stays}</div>
+          <p class="stay-note">${esc(r.stayNote)} 제휴 마케팅 링크로 연결되며, 예약 시 일정액의 수수료를 제공받을 수 있습니다.</p>
+        </div>
+      </div>
+    </div>`;
+  panel.dataset.region = key;
+}
+function selectRegion(key, force){
+  if(!REGIONS[key]) return;
+  const changed = key !== current;
+  current = key;
+  provs.forEach(p => {
+    const g = p.dataset.group, active = !!REGIONS[g];
+    p.classList.toggle('on', active);
+    p.classList.toggle('soon', !active);
+    p.classList.toggle('sel', active && g === key);
+  });
+  pinLayer.querySelectorAll('.pin').forEach(b => {
+    const on = b.dataset.region === key;
+    b.classList.toggle('is-on', on);
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  renderDots(key);
+  const ovOn = key === 'overseas';
+  overseasBtn.classList.toggle('is-on', ovOn);
+  overseasBtn.setAttribute('aria-pressed', ovOn ? 'true' : 'false');
+  segGroup.querySelectorAll('.seg-btn').forEach(b => b.setAttribute('aria-pressed', b.dataset.region === key ? 'true' : 'false'));
+  if(changed || force) renderPanel(key);
+  /* 고르는 즉시 주소에 반영 — 나중에 새 지역으로 바로 연결하기 쉽게 */
+  try{ history.replaceState(null, '', '#' + key); }catch(_e){}
+}
+function hoverGroup(g, on){
+  provs.forEach(p => { if(p.dataset.group === g) p.classList.toggle('is-hover', on); });
+}
+let toastTimer = null;
+function showToast(html){
+  toast.innerHTML = html;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+}
+function pendingNotice(group){
+  const name = PENDING[group] || '이 지역';
+  showToast(`<b>${esc(name)}</b> · 곧 업데이트될 지역입니다 (박목수의 세상구경)`);
+}
+function bindMap(){
+  svg.addEventListener('click', e => {
+    const p = e.target.closest('.prov');
+    if(!p) return;
+    const g = p.dataset.group;
+    if(REGIONS[g]) selectRegion(g); else pendingNotice(g);
+  });
+  svg.addEventListener('mouseover', e => { const p = e.target.closest('.prov'); if(p) hoverGroup(p.dataset.group, true); });
+  svg.addEventListener('mouseout',  e => { const p = e.target.closest('.prov'); if(p) hoverGroup(p.dataset.group, false); });
+  pinLayer.addEventListener('click', e => {
+    const b = e.target.closest('.pin');
+    if(b) selectRegion(b.dataset.region);
+  });
+  overseasBtn.addEventListener('click', () => selectRegion('overseas'));
+  segGroup.addEventListener('click', e => {
+    const b = e.target.closest('.seg-btn');
+    if(b) selectRegion(b.dataset.region);
+  });
+  window.addEventListener('hashchange', () => {
+    const k = location.hash.replace('#', '');
+    if(REGIONS[k]) selectRegion(k);
+  });
+}
+
+/* ════════════════════════════════════════════════════════════════════
+   5) 시작
+   ════════════════════════════════════════════════════════════════════ */
+function init(){
+  /* 범례 숫자: 데이터에서 자동 계산 */
+  const openCount = REGION_ORDER.filter(k => REGIONS[k].pin).length;
+  const soonCount = new Set(provs.map(p => p.dataset.group).filter(g => !REGIONS[g])).size;
+  $('lg-open').textContent = openCount;
+  $('lg-soon').textContent = soonCount;
+
+  renderHot();
+  renderPins();
+  renderSeg();
+  bindHot();
+  bindMap();
+
+  const fromHash = location.hash.replace('#', '');
+  selectRegion(REGIONS[fromHash] ? fromHash : 'gangwon', true);
+  updateHotNav();
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(updateHotNav);
+  window.addEventListener('load', updateHotNav);
+}
+init();
+</script>
+</body>
+</html>
