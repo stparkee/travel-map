@@ -2,7 +2,7 @@
   "id": "./",
   "name": "박목수의 세상구경 지도",
   "short_name": "세상구경 지도",
-  "description": "전국 7권역 여행 명소와 주간 핫이슈 10선, 숙소 특가 확인까지 한눈에 보는 박목수의 여행 지도",
+  "description": "전국 9권역 90대 명소와 주간 핫이슈 10선, 근처 추천 호텔과 숙소 검색까지 한눈에 보는 박목수의 여행 지도",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
@@ -11,11 +11,34 @@
   "orientation": "any",
   "theme_color": "#0e4f4f",
   "background_color": "#fbf7ef",
-  "categories": ["travel", "lifestyle"],
+  "categories": [
+    "travel",
+    "lifestyle"
+  ],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
-    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "icon-180.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
   ]
 }
