@@ -180,6 +180,7 @@
       ? '<span class="stay-badge aff">제휴 링크</span>'
       : '<span class="stay-badge gen">일반 검색 페이지</span>');
     const stayDisc = isOverseas || r.isAffiliate ? META.hotelDisclosureAffiliate : META.hotelDisclosureGeneral;
+    const dateTip = isOverseas ? '' : `<p class="date-tip" role="note">${esc(META.dateTip || '')}</p>`;
 
     panel.innerHTML = `<div class="rp-inner">
       <div class="rp-kicker">
@@ -199,6 +200,7 @@
             <span class="stay-ico">${ICON.bed}</span>
             <div class="stay-txt"><strong>${esc(r.stayTitle)} ${affBadge}</strong><span>${esc(isOverseas || r.isAffiliate ? META.affiliateNote : '권역 이름으로 숙소를 검색합니다')}</span></div>
           </div>
+          ${dateTip}
           <div class="stay-btns">${stays}</div>
           <p class="stay-note">${esc(r.stayNote)} ${esc(stayDisc)}</p>
         </div>
@@ -665,6 +667,7 @@
     if ($('spot-modal-hotel-title')) $('spot-modal-hotel-title').textContent = META.hotelTitle || '근처 추천 유명 호텔 · 숙소';
     if ($('spot-modal-hotel-note')) $('spot-modal-hotel-note').textContent = `${META.hotelNote || ''} ${META.hotelSearchNote || ''}`.trim();
     if ($('spot-modal-promo-text')) $('spot-modal-promo-text').textContent = META.hotelPromoText || '';
+    if ($('spot-modal-date-tip')) $('spot-modal-date-tip').textContent = META.dateTip || '';
 
     /* CTA — 제휴 링크가 있는 권역(전국 9개 권역 모두)은 3ha.in 제휴 링크로, 제휴 링크가 없는 권역만 일반 검색 URL 로 */
     const aff = !!region.isAffiliate && !!region.affiliateUrl;

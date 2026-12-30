@@ -242,6 +242,9 @@ button.spot{appearance:none; -webkit-appearance:none}
 .stay-btn.secondary:hover{border-color:var(--ink); background:#F7FBFB}
 .stay-btn:focus-visible{outline:2px solid var(--ink); outline-offset:2px}
 .stay-note{margin:6px 0 0; font-size:10.8px; line-height:1.45; color:#8E7B62}
+/* 날짜 선택 안내 한 줄 팁 — 라이트(#0B4650 on #E8F6F2 ≈ 9.4:1) · 다크(#D8F3EC on #103B44 ≈ 10.4:1) 모두 4.5:1 이상 */
+.date-tip, .mh-promo p.date-tip{margin:8px 0 0; padding:7px 10px; border-radius:10px; background:#E8F6F2; border:1px solid #B9DFD5;
+  color:#0B4650; font-size:12px; font-weight:800; line-height:1.5; letter-spacing:-.01em; word-break:keep-all}
 .rp-upd{margin:8px 0 0; display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap}
 
 /* ───────── 명소 상세 모달 ───────── */
@@ -599,7 +602,7 @@ body{word-break:keep-all; overflow-wrap:break-word}
 .guide-inapp em{font-style:normal; font-weight:800; color:#B23B1E; background:#fff; padding:1px 5px; border-radius:5px; border:1px solid #F3C3B2}
 .guide-card.is-inapp .guide-inapp{box-shadow:0 0 0 3px rgba(239,106,76,.18)}
 .guide-card .modal-title, .guide-card .modal-sub, .guide-card .guide-steps, .guide-card .guide-note, .guide-card .guide-ok, .guide-inapp,
-.mh-title, .mh-note, .mh-txt b, .mh-txt em, .modal-title, .modal-sub, .modal-intro li, .modal-tip p, .rp-desc, .rp-title, .rp-sub, .ovs-desc, .ovs-note, .stay-note, .disclosure, .foot-meta, .foot-disc {word-break:keep-all}
+.mh-title, .mh-note, .mh-txt b, .mh-txt em, .modal-title, .modal-sub, .modal-intro li, .modal-tip p, .rp-desc, .rp-title, .rp-sub, .ovs-desc, .ovs-note, .stay-note, .date-tip, .disclosure, .foot-meta, .foot-disc {word-break:keep-all}
 
 @media (max-width: 1040px){
   .ovs-grid{grid-template-columns:repeat(2, minmax(0,1fr))}
@@ -675,3 +678,8 @@ body{word-break:keep-all; overflow-wrap:break-word}
 .map-box.dense .pin{width:23px; height:23px; font-size:9.5px}
 .map-box.dense .pin-hotel{width:20px; height:20px}
 .map-box.dense .pin-hotel svg{width:11px; height:11px}
+
+/* 날짜 선택 안내 한 줄 팁 — 다크 모드(prefers-color-scheme: dark)에서도 대비 4.5:1 이상 유지 */
+@media (prefers-color-scheme: dark){
+  .date-tip, .mh-promo p.date-tip{background:#103B44; border-color:#2E6B72; color:#D8F3EC}
+}

@@ -22,7 +22,7 @@ window.TRAVEL_MAP_DATA = {
    "서울": "https://3ha.in/r/1211831",
    "경기 · 인천": "https://3ha.in/r/1211845",
    "강원": "https://3ha.in/r/1135830",
-   "충청": "https://3ha.in/r/1211869",
+   "충청": "https://3ha.in/r/1212235",
    "전북 · 무주": "https://3ha.in/r/1211879",
    "경북 · 대구": "https://3ha.in/r/1211909",
    "경남 · 부산 · 울산": "https://3ha.in/r/1211917",
@@ -42,6 +42,7 @@ window.TRAVEL_MAP_DATA = {
   "hotelCtaGeneral": "근처 숙소 검색 페이지 열기",
   "hotelDisclosureAffiliate": "제휴 마케팅 링크로 연결되며, 예약 시 일정액의 수수료를 제공받을 수 있습니다.",
   "hotelDisclosureGeneral": "일반 검색 페이지로 연결됩니다 (제휴 링크 아님).",
+  "dateTip": "💡 이동 후 아고다 상단에서 원하시는 날짜를 선택해야 실시간 객실·특가가 보여요.",
   "hotelGeoNote": "호텔 핀은 확인된 좌표 기준이며, 좌표를 확인하지 못한 숙소는 명소 인근에 표시합니다.",
   "credits": [
    {
@@ -2986,16 +2987,16 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "충청도 호텔",
-   "affiliateUrl": "https://3ha.in/r/1211869",
+   "affiliateUrl": "https://3ha.in/r/1212235",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%B6%A9%EC%B2%AD%EB%8F%84%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://3ha.in/r/1211869",
+   "stayUrl": "https://3ha.in/r/1212235",
    "isAffiliate": true,
    "stayTitle": "충청 숙소 특가 확인",
    "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
      "label": "세시간전 · 아고다 특가 보기",
-     "url": "https://3ha.in/r/1211869",
+     "url": "https://3ha.in/r/1212235",
      "style": "primary",
      "affiliate": true
     }
