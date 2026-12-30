@@ -21,7 +21,7 @@
 | `app.js` | 렌더링 · 권역 확대 지도/핀 · 핫이슈 스크롤 · 명소 모달(목록/지도) · 해외 카드 · 설치 안내 · 서비스워커 등록 |
 | `data.json` · `data.js` | 핫이슈 10선 · 9개 권역 90대 명소(좌표 포함) · 추천 숙소 188곳 · 제휴 링크 · 해외 카드 · 사진 출처 |
 | `assets/` | 명소·여행 사진 95장, `CREDITS.json` · `CREDITS.md` (사진 출처·라이선스) |
-| `manifest.webmanifest` · `sw.js` | PWA 매니페스트 · 서비스워커(오프라인 캐시, `sg-map-v4-2026-12-29`) |
+| `manifest.webmanifest` · `sw.js` | PWA 매니페스트 · 서비스워커(오프라인 캐시, `sg-map-v4.1-2026-12-30`) |
 | `icon-180.png` · `icon-192.png` · `icon-512.png` · `icon-512-maskable.png` | 앱 아이콘 |
 | `og-share.jpg` | 카톡·SNS 공유 카드 (1200×630) |
 

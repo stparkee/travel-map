@@ -2,7 +2,7 @@
    - 화면(document) 요청: network-first → 성공하면 캐시에 최신본 저장, 오프라인이면 캐시한 index.html
    - 같은 출처의 정적 파일: cache-first + 뒤에서 조용히 갱신(stale-while-revalidate)
    - 다른 출처(Blogger·세시간전 링크 등)와 GET 이 아닌 요청은 그대로 통과시킨다 */
-const VERSION = 'sg-map-v4-2026-12-29';
+const VERSION = 'sg-map-v4.1-2026-12-30';
 const CACHE = VERSION;
 const SHELL = [
   "./",

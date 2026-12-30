@@ -12,25 +12,25 @@ window.TRAVEL_MAP_DATA = {
   "regionTopBadge": "대표 명소 {n}선",
   "regionBadge": "대표 명소 {n}곳 · 계속 확장",
   "totalBadge": "전국 {total}대 명소",
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-30",
   "affiliate": {
    "domestic": "https://3ha.in/r/1135830",
    "agodaIstanbul": "https://3ha.in/r/1130440",
    "hanaTour": "https://3ha.in/r/1130319"
   },
   "affiliateLinks": {
-   "서울": "",
-   "경기 · 인천": "",
+   "서울": "https://3ha.in/r/1211831",
+   "경기 · 인천": "https://3ha.in/r/1211845",
    "강원": "https://3ha.in/r/1135830",
-   "충청": "",
-   "전북 · 무주": "",
-   "경북 · 대구": "",
-   "경남 · 부산 · 울산": "",
-   "전남 · 광주": "",
-   "제주": ""
+   "충청": "https://3ha.in/r/1211869",
+   "전북 · 무주": "https://3ha.in/r/1211879",
+   "경북 · 대구": "https://3ha.in/r/1211909",
+   "경남 · 부산 · 울산": "https://3ha.in/r/1211917",
+   "전남 · 광주": "https://3ha.in/r/1211926",
+   "제주": "https://3ha.in/r/1211933"
   },
-  "affiliateLinkNote": "강원 권역만 실제 세시간전·아고다 제휴 링크(3ha.in/r/1135830)가 연결되어 있고, 나머지 8개 권역은 빈 슬롯(\"\") + 일반 검색 URL(fallbackSearchUrl)로 동작합니다. 세시간전 지역 링크를 받으면 affiliateLinks 의 해당 권역 값만 채우면 즉시 제휴 링크로 바뀝니다.",
-  "disclosure": "이 페이지에는 제휴 마케팅 링크(강원·해외 튀르키예)가 포함되어 있으며, 그 밖의 지역은 일반 검색 페이지로 연결됩니다.",
+  "affiliateLinkNote": "전국 9개 권역(서울·경기·인천·강원·충청·전북·무주·경북·대구·경남·부산·울산·전남·광주·제주) 모두 세시간전(AID 170595)·아고다 제휴 링크(3ha.in/r/…)로 연결되어 있습니다. 권역 링크를 바꾸려면 make_data_v4.py 의 AFFILIATE_LINKS 에서 해당 권역 값만 바꿔 다시 만들면 됩니다.",
+  "disclosure": "이 페이지에는 제휴 마케팅 링크(세시간전·아고다 국내 숙소 9개 권역 · 해외 튀르키예)가 포함되어 있으며, 예약 시 일정액의 수수료를 제공받을 수 있습니다.",
   "affiliateNote": "실시간 할인가는 표시하지 않습니다 (링크에서 확인)",
   "licenseNote": "명소 사진은 Wikimedia Commons의 자유 라이선스(CC BY-SA · CC BY · CC0) 이미지를 최대 720px로 줄여 싣고, 명소마다 저작자·라이선스·원본 링크를 표기했습니다.",
   "hotelTitle": "근처 추천 유명 호텔 · 숙소",
@@ -1555,18 +1555,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "서울 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211831",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%84%9C%EC%9A%B8%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EC%84%9C%EC%9A%B8%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "서울 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211831",
+   "isAffiliate": true,
+   "stayTitle": "서울 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "서울 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EC%84%9C%EC%9A%B8%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211831",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -2087,18 +2087,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "경기도 인천 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211845",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%B8%EC%B2%9C%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%B8%EC%B2%9C%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "경기 · 인천 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211845",
+   "isAffiliate": true,
+   "stayTitle": "경기 · 인천 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "경기 · 인천 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EA%B2%BD%EA%B8%B0%EB%8F%84%20%EC%9D%B8%EC%B2%9C%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211845",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -2986,18 +2986,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "충청도 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211869",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%B6%A9%EC%B2%AD%EB%8F%84%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EC%B6%A9%EC%B2%AD%EB%8F%84%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "충청 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211869",
+   "isAffiliate": true,
+   "stayTitle": "충청 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "충청 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EC%B6%A9%EC%B2%AD%EB%8F%84%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211869",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -3443,18 +3443,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "전북 전주 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211879",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "전북 · 무주 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211879",
+   "isAffiliate": true,
+   "stayTitle": "전북 · 무주 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "전북 · 무주 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EC%A0%84%EB%B6%81%20%EC%A0%84%EC%A3%BC%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211879",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -3985,18 +3985,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "경상북도 대구 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211909",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "경북 · 대구 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211909",
+   "isAffiliate": true,
+   "stayTitle": "경북 · 대구 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "경북 · 대구 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%B6%81%EB%8F%84%20%EB%8C%80%EA%B5%AC%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211909",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -4537,18 +4537,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "경상남도 부산 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211917",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EB%B6%80%EC%82%B0%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EB%B6%80%EC%82%B0%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "경남 · 부산 · 울산 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211917",
+   "isAffiliate": true,
+   "stayTitle": "경남 · 부산 · 울산 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "경남 · 부산 · 울산 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EA%B2%BD%EC%83%81%EB%82%A8%EB%8F%84%20%EB%B6%80%EC%82%B0%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211917",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -5009,18 +5009,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "전라남도 여수 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211926",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%97%AC%EC%88%98%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%97%AC%EC%88%98%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "전남 · 광주 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211926",
+   "isAffiliate": true,
+   "stayTitle": "전남 · 광주 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "전남 · 광주 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EC%A0%84%EB%9D%BC%EB%82%A8%EB%8F%84%20%EC%97%AC%EC%88%98%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211926",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },
@@ -5531,18 +5531,18 @@ window.TRAVEL_MAP_DATA = {
     }
    ],
    "searchQuery": "제주도 호텔",
-   "affiliateUrl": "",
+   "affiliateUrl": "https://3ha.in/r/1211933",
    "fallbackSearchUrl": "https://www.google.com/travel/search?q=%EC%A0%9C%EC%A3%BC%EB%8F%84%20%ED%98%B8%ED%85%94",
-   "stayUrl": "https://www.google.com/travel/search?q=%EC%A0%9C%EC%A3%BC%EB%8F%84%20%ED%98%B8%ED%85%94",
-   "isAffiliate": false,
-   "stayTitle": "제주 숙소 검색",
-   "stayNote": "아직 이 권역의 제휴 링크는 준비 중이라, 버튼을 누르면 일반 숙소 검색 페이지로 연결됩니다.",
+   "stayUrl": "https://3ha.in/r/1211933",
+   "isAffiliate": true,
+   "stayTitle": "제주 숙소 특가 확인",
+   "stayNote": "버튼을 누르면 세시간전·아고다에서 오늘의 숙소 가격을 바로 확인할 수 있습니다.",
    "stays": [
     {
-     "label": "제주 숙소 검색하기 (일반 검색)",
-     "url": "https://www.google.com/travel/search?q=%EC%A0%9C%EC%A3%BC%EB%8F%84%20%ED%98%B8%ED%85%94",
+     "label": "세시간전 · 아고다 특가 보기",
+     "url": "https://3ha.in/r/1211933",
      "style": "primary",
-     "affiliate": false
+     "affiliate": true
     }
    ]
   },

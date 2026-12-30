@@ -666,7 +666,7 @@
     if ($('spot-modal-hotel-note')) $('spot-modal-hotel-note').textContent = `${META.hotelNote || ''} ${META.hotelSearchNote || ''}`.trim();
     if ($('spot-modal-promo-text')) $('spot-modal-promo-text').textContent = META.hotelPromoText || '';
 
-    /* CTA — 강원(제휴 링크)만 3ha.in 로, 나머지 권역은 권역 일반 검색 URL 로 */
+    /* CTA — 제휴 링크가 있는 권역(전국 9개 권역 모두)은 3ha.in 제휴 링크로, 제휴 링크가 없는 권역만 일반 검색 URL 로 */
     const aff = !!region.isAffiliate && !!region.affiliateUrl;
     const cta = $('spot-modal-cta');
     cta.href = aff ? region.affiliateUrl : region.fallbackSearchUrl;
